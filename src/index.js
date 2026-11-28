@@ -43,7 +43,7 @@ function isAllowedMediaKey(key) {
   );
 }
 
-function extractYouTubeId(rawUrl) {
+function extractYouTubeRef(rawUrl) {
   const trimmed = String(rawUrl || '').trim();
   if (!trimmed) return null;
 
@@ -55,30 +55,60 @@ function extractYouTubeId(rawUrl) {
   }
 
   const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
-  let candidate = '';
+  let videoId = '';
+  let playlistId = '';
+
+  const listParam = (parsed.searchParams.get('list') || '').trim();
+  if (/^[a-zA-Z0-9_-]{10,64}$/.test(listParam)) {
+    playlistId = listParam;
+  }
 
   if (host === 'youtu.be') {
-    candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    const seg = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    if (/^[a-zA-Z0-9_-]{11}$/.test(seg)) videoId = seg;
   } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
     if (parsed.pathname === '/watch') {
-      candidate = parsed.searchParams.get('v') || '';
+      const v = (parsed.searchParams.get('v') || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(v)) videoId = v;
+    } else if (parsed.pathname === '/playlist') {
+      // playlistId diambil daripada parameter ?list=
     } else {
       const parts = parsed.pathname.split('/').filter(Boolean);
       if (['embed', 'shorts', 'live', 'v'].includes(parts[0])) {
-        candidate = parts[1] || '';
+        if (parts[0] === 'embed' && parts[1] === 'videoseries') {
+          // playlist-only embed URL
+        } else if (/^[a-zA-Z0-9_-]{11}$/.test(parts[1] || '')) {
+          videoId = parts[1];
+        }
       }
     }
   } else {
     return null;
   }
 
-  if (!/^[a-zA-Z0-9_-]{11}$/.test(candidate)) {
+  if (!videoId && !playlistId) {
     return null;
   }
 
+  let canonicalUrl = '';
+  let embedUrl = '';
+  if (videoId && playlistId) {
+    canonicalUrl = `https://www.youtube.com/watch?v=${videoId}&list=${playlistId}`;
+    embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?list=${playlistId}`;
+  } else if (videoId) {
+    canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
+    embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+  } else {
+    canonicalUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
+    embedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}`;
+  }
+
   return {
-    youtubeId: candidate,
-    canonicalUrl: `https://www.youtube.com/watch?v=${candidate}`
+    videoId: videoId || null,
+    playlistId: playlistId || null,
+    storedId: videoId || `playlist:${playlistId}`,
+    canonicalUrl,
+    embedUrl
   };
 }
 
@@ -148,6 +178,21 @@ function normaliseStudioMediaRow(row) {
     ];
   }
 
+  const ytRef = row.youtube_url ? extractYouTubeRef(row.youtube_url) : null;
+  const cleanVideoId = ytRef
+    ? ytRef.videoId
+    : (row.youtube_id && !String(row.youtube_id).startsWith('playlist:') ? row.youtube_id : null);
+  const cleanPlaylistId = ytRef
+    ? ytRef.playlistId
+    : (row.youtube_id && String(row.youtube_id).startsWith('playlist:')
+        ? String(row.youtube_id).slice('playlist:'.length)
+        : null);
+  const embedUrl = ytRef
+    ? ytRef.embedUrl
+    : (cleanVideoId
+        ? `https://www.youtube-nocookie.com/embed/${cleanVideoId}`
+        : (cleanPlaylistId ? `https://www.youtube-nocookie.com/embed/videoseries?list=${cleanPlaylistId}` : null));
+
   return {
     id: row.id,
     title: row.title,
@@ -155,7 +200,9 @@ function normaliseStudioMediaRow(row) {
     reciter_or_source: row.reciter_or_source || '',
     description: row.description || '',
     youtube_url: row.youtube_url || null,
-    youtube_id: row.youtube_id || null,
+    youtube_id: cleanVideoId,
+    youtube_playlist_id: cleanPlaylistId,
+    youtube_embed_url: embedUrl,
     media_key: row.media_key || null,
     media_filename: row.media_filename || null,
     media_mime: row.media_mime || null,
@@ -792,7 +839,7 @@ export default {
         return json({ ok: true });
       }
 
-      // 8a. API Studio Tilawah, Perkongsian YouTube & Audio Overview (NotebookLM)
+      // 8a. API Studio Tilawah, Perkongsian YouTube (Video & Playlist) & Audio Overview (NotebookLM)
       if (path === '/api/studio-media' && method === 'GET') {
         await ensureStudioMediaTable(env);
         const kind = (url.searchParams.get('kind') || '').trim();
@@ -875,17 +922,17 @@ export default {
 
         const rawYoutubeUrl = String(body.youtube_url || '').trim();
         let youtubeUrl = null;
-        let youtubeId = null;
+        let youtubeStoredId = null;
         if (rawYoutubeUrl) {
-          const yt = extractYouTubeId(rawYoutubeUrl);
+          const yt = extractYouTubeRef(rawYoutubeUrl);
           if (!yt) {
             return json({
               ok: false,
-              error: 'Pautan YouTube tidak sah. Sila gunakan pautan seperti https://www.youtube.com/watch?v=... atau https://youtu.be/...'
+              error: 'Pautan YouTube tidak sah. Sila gunakan pautan video atau playlist YouTube seperti watch?v=..., youtu.be/..., atau playlist?list=...'
             }, 400);
           }
           youtubeUrl = yt.canonicalUrl;
-          youtubeId = yt.youtubeId;
+          youtubeStoredId = yt.storedId;
         }
 
         const incomingAttachments = Array.isArray(body.attachments) ? body.attachments : [];
@@ -905,14 +952,14 @@ export default {
           uploadedKeysToCleanup.push(candidateKey);
         }
 
-        if (mediaKind === 'youtube_video' && !youtubeId && cleanAttachments.length === 0) {
+        if (mediaKind === 'youtube_video' && !youtubeStoredId && cleanAttachments.length === 0) {
           return json({
             ok: false,
-            error: 'Sila masukkan pautan Video YouTube atau muat naik fail video.'
+            error: 'Sila masukkan pautan Video/Playlist YouTube atau muat naik fail video.'
           }, 400);
         }
 
-        if ((mediaKind === 'tilawah_audio' || mediaKind === 'notebook_audio') && cleanAttachments.length === 0 && !youtubeId) {
+        if ((mediaKind === 'tilawah_audio' || mediaKind === 'notebook_audio') && cleanAttachments.length === 0 && !youtubeStoredId) {
           return json({
             ok: false,
             error: 'Sila muat naik sekurang-kurangnya satu fail audio atau sertakan pautan YouTube.'
@@ -936,7 +983,7 @@ export default {
             reciterOrSource,
             description,
             youtubeUrl,
-            youtubeId,
+            youtubeStoredId,
             primaryAtt ? primaryAtt.key : null,
             primaryAtt ? primaryAtt.filename : null,
             primaryAtt ? primaryAtt.mime : null,
@@ -960,7 +1007,161 @@ export default {
         await logAudit(env, member.id, 'CREATE_STUDIO_MEDIA', 'studio_media', id, {
           title,
           mediaKind,
-          youtubeId,
+          youtubeStoredId,
+          fileCount: cleanAttachments.length
+        });
+        return json({ ok: true, id });
+      }
+
+      if (path.startsWith('/api/admin/studio-media/') && method === 'PUT') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses ditolak: Sila log masuk sebagai Admin atau Second Admin.' }, 403);
+        }
+
+        await ensureStudioMediaTable(env);
+        const id = path.replace('/api/admin/studio-media/', '').trim();
+        if (!id) return json({ ok: false, error: 'ID siaran diperlukan.' }, 400);
+
+        const existing = await env.DB.prepare(
+          `SELECT id, media_key, attachments_json FROM studio_media WHERE id = ?`
+        ).bind(id).first();
+        if (!existing) {
+          return json({ ok: false, error: 'Rekod siaran tidak dijumpai.' }, 404);
+        }
+
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: 'Format JSON tidak sah.' }, 400);
+        }
+
+        const title = String(body.title || '').trim().slice(0, 200);
+        const mediaKind = String(body.media_kind || 'tilawah_audio').trim();
+        const reciterOrSource = String(body.reciter_or_source || '').trim().slice(0, 140);
+        const description = String(body.description || '').trim().slice(0, 10000);
+        const rawDate = String(body.published_date || '').trim();
+        const publishedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? rawDate
+          : new Date().toISOString().slice(0, 10);
+
+        if (!title) {
+          return json({ ok: false, error: 'Tajuk siaran atau surah wajib diisi.' }, 400);
+        }
+        if (!ALLOWED_STUDIO_KINDS.has(mediaKind)) {
+          return json({ ok: false, error: 'Jenis media tidak sah.' }, 400);
+        }
+
+        const rawYoutubeUrl = String(body.youtube_url || '').trim();
+        let youtubeUrl = null;
+        let youtubeStoredId = null;
+        if (rawYoutubeUrl) {
+          const yt = extractYouTubeRef(rawYoutubeUrl);
+          if (!yt) {
+            return json({
+              ok: false,
+              error: 'Pautan YouTube tidak sah. Sila gunakan pautan video atau playlist YouTube seperti watch?v=..., youtu.be/..., atau playlist?list=...'
+            }, 400);
+          }
+          youtubeUrl = yt.canonicalUrl;
+          youtubeStoredId = yt.storedId;
+        }
+
+        const incomingAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+        const cleanAttachments = [];
+        for (const item of incomingAttachments.slice(0, MAX_ATTACHMENTS_PER_POST)) {
+          if (!item || typeof item.key !== 'string') continue;
+          const candidateKey = item.key.trim();
+          if (!isAllowedMediaKey(candidateKey)) {
+            return json({ ok: false, error: 'Rujukan key lampiran tidak sah.' }, 400);
+          }
+          const fname = String(item.filename || 'lampiran').slice(0, 180);
+          const fmime = String(item.mime || 'application/octet-stream').slice(0, 120);
+          const ftype = String(item.type || detectMediaCategory(fmime, fname));
+          cleanAttachments.push({ key: candidateKey, filename: fname, mime: fmime, type: ftype });
+        }
+
+        if (mediaKind === 'youtube_video' && !youtubeStoredId && cleanAttachments.length === 0) {
+          return json({
+            ok: false,
+            error: 'Sila masukkan pautan Video/Playlist YouTube atau kekalkan sekurang-kurangnya satu fail video.'
+          }, 400);
+        }
+
+        if ((mediaKind === 'tilawah_audio' || mediaKind === 'notebook_audio') && cleanAttachments.length === 0 && !youtubeStoredId) {
+          return json({
+            ok: false,
+            error: 'Sila sertakan sekurang-kurangnya satu fail audio atau pautan YouTube.'
+          }, 400);
+        }
+
+        const primaryAtt = cleanAttachments[0] || null;
+        const attachmentsJson = cleanAttachments.length ? JSON.stringify(cleanAttachments) : null;
+
+        try {
+          await env.DB.prepare(`
+            UPDATE studio_media
+            SET title = ?,
+                media_kind = ?,
+                reciter_or_source = ?,
+                description = ?,
+                youtube_url = ?,
+                youtube_id = ?,
+                media_key = ?,
+                media_filename = ?,
+                media_mime = ?,
+                attachments_json = ?,
+                published_date = ?
+            WHERE id = ?
+          `).bind(
+            title,
+            mediaKind,
+            reciterOrSource,
+            description,
+            youtubeUrl,
+            youtubeStoredId,
+            primaryAtt ? primaryAtt.key : null,
+            primaryAtt ? primaryAtt.filename : null,
+            primaryAtt ? primaryAtt.mime : null,
+            attachmentsJson,
+            publishedDate,
+            id
+          ).run();
+        } catch (dbErr) {
+          console.error('D1 update studio_media error:', dbErr);
+          return json({
+            ok: false,
+            error: `Gagal mengemas kini rekod di D1: ${dbErr?.message || 'Ralat D1'}`
+          }, 500);
+        }
+
+        // Padam fail lama yang telah dibuang semasa suntingan daripada R2
+        if (env.MEDIA_BUCKET) {
+          const oldKeys = new Set();
+          if (existing.media_key) oldKeys.add(existing.media_key);
+          if (existing.attachments_json) {
+            try {
+              const parsed = JSON.parse(existing.attachments_json);
+              if (Array.isArray(parsed)) {
+                parsed.forEach((a) => {
+                  if (a && typeof a.key === 'string') oldKeys.add(a.key);
+                });
+              }
+            } catch {}
+          }
+          const keptKeys = new Set(cleanAttachments.map((a) => a.key));
+          for (const k of oldKeys) {
+            if (!keptKeys.has(k)) {
+              await env.MEDIA_BUCKET.delete(k).catch(() => {});
+            }
+          }
+        }
+
+        await logAudit(env, member.id, 'UPDATE_STUDIO_MEDIA', 'studio_media', id, {
+          title,
+          mediaKind,
+          youtubeStoredId,
           fileCount: cleanAttachments.length
         });
         return json({ ok: true, id });
