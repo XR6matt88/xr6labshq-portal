@@ -40,10 +40,42 @@ function normaliseHit(hit, communitySlug, communityTitle) {
   };
 }
 
-async function fetchCommunityHits(communitySlug) {
-  const allHits = [];
-  // Had maksimum Zenodo REST API tanpa token ialah size=25; guna links.next untuk halaman seterusnya
-  let nextUrl = `https://zenodo.org/api/records?communities=${encodeURIComponent(communitySlug)}&size=25&sort=newest`;
+function hitBelongsToCommunity(hit, communitySlug) {
+  const target = String(communitySlug || '').trim().toLowerCase();
+  if (!target) return false;
+
+  const metaCommunities = hit?.metadata?.communities;
+  if (Array.isArray(metaCommunities)) {
+    const matched = metaCommunities.some((item) => {
+      const id = typeof item === 'string' ? item : (item?.id || item?.slug || '');
+      return String(id).trim().toLowerCase() === target;
+    });
+    if (matched) return true;
+  }
+
+  const parentIds = hit?.parent?.communities?.ids;
+  if (Array.isArray(parentIds)) {
+    const matchedParent = parentIds.some(
+      (id) => String(id).trim().toLowerCase() === target
+    );
+    if (matchedParent) return true;
+  }
+
+  return false;
+}
+
+function resolveNextUrl(nextLink) {
+  if (!nextLink) return null;
+  if (/^https?:\/\//i.test(nextLink)) return nextLink;
+  return new URL(nextLink, 'https://zenodo.org').toString();
+}
+
+async function fetchPaginatedEndpoint(startUrl, communitySlug) {
+  const verifiedHits = [];
+  const seenIds = new Set();
+  let rawCount = 0;
+  let rejectedCount = 0;
+  let nextUrl = startUrl;
   let pageGuard = 0;
 
   while (nextUrl && pageGuard < 10) {
@@ -63,12 +95,43 @@ async function fetchCommunityHits(communitySlug) {
 
     const payload = await response.json();
     const hits = payload.hits?.hits || [];
-    allHits.push(...hits);
+    rawCount += hits.length;
 
-    nextUrl = payload.links?.next || null;
+    for (const hit of hits) {
+      const id = String(hit?.id || '');
+      if (!id || seenIds.has(id)) continue;
+      if (!hitBelongsToCommunity(hit, communitySlug)) {
+        rejectedCount += 1;
+        continue;
+      }
+      seenIds.add(id);
+      verifiedHits.push(hit);
+    }
+
+    // Jika halaman pertama mengembalikan rekod tetapi 0 sah milik komuniti, hentikan serta-merta
+    if (pageGuard === 1 && hits.length > 0 && verifiedHits.length === 0) {
+      throw new Error(`Zenodo search mismatch for ${communitySlug}: 0/${hits.length} verified`);
+    }
+
+    nextUrl = resolveNextUrl(payload.links?.next || null);
   }
 
-  return allHits;
+  return { hits: verifiedHits, rawCount, rejectedCount };
+}
+
+async function fetchCommunityHits(communitySlug) {
+  const primaryUrl = `https://zenodo.org/api/records?communities=${encodeURIComponent(communitySlug)}&size=25&sort=newest`;
+  const fallbackUrl = `https://zenodo.org/api/communities/${encodeURIComponent(communitySlug)}/records?size=25&sort=newest`;
+
+  try {
+    return await fetchPaginatedEndpoint(primaryUrl, communitySlug);
+  } catch (primaryErr) {
+    try {
+      return await fetchPaginatedEndpoint(fallbackUrl, communitySlug);
+    } catch (fallbackErr) {
+      throw new Error(`${primaryErr.message} | Fallback: ${fallbackErr.message}`);
+    }
+  }
 }
 
 export async function syncZenodoCommunity(env, communitySlug, communityTitle) {
@@ -77,10 +140,12 @@ export async function syncZenodoCommunity(env, communitySlug, communityTitle) {
   }
 
   try {
-    const hits = await fetchCommunityHits(communitySlug);
+    const { hits, rawCount, rejectedCount } = await fetchCommunityHits(communitySlug);
+    const verifiedIdSet = new Set();
 
     for (const rawHit of hits) {
       const rec = normaliseHit(rawHit, communitySlug, communityTitle);
+      verifiedIdSet.add(rec.zenodo_id);
 
       await env.DB.prepare(`
         INSERT INTO zenodo_records (
@@ -123,7 +188,6 @@ export async function syncZenodoCommunity(env, communitySlug, communityTitle) {
           const member = await env.DB.prepare(
             `SELECT id FROM members WHERE orcid_id = ? AND orcid_verified = 1 AND status = 'active'`
           ).bind(creator.orcid).first();
-
           if (member) {
             await env.DB.prepare(`
               INSERT OR IGNORE INTO member_publications (id, member_id, zenodo_id, match_method)
@@ -134,18 +198,45 @@ export async function syncZenodoCommunity(env, communitySlug, communityTitle) {
       }
     }
 
+    // Padam entri lapuk atau rekod luar yang tersesat dalam D1 bagi komuniti ini
+    let deletedCount = 0;
+    if (verifiedIdSet.size > 0) {
+      const existing = await env.DB.prepare(
+        `SELECT zenodo_id FROM zenodo_records WHERE community_slug = ?`
+      ).bind(communitySlug).all();
+
+      for (const row of existing?.results || []) {
+        const existingId = String(row.zenodo_id);
+        if (!verifiedIdSet.has(existingId)) {
+          await env.DB.prepare(
+            `DELETE FROM member_publications WHERE zenodo_id = ?`
+          ).bind(existingId).run();
+          await env.DB.prepare(
+            `DELETE FROM zenodo_records WHERE zenodo_id = ? AND community_slug = ?`
+          ).bind(existingId, communitySlug).run();
+          deletedCount += 1;
+        }
+      }
+    }
+
     await env.DB.prepare(`
       INSERT INTO sync_logs (id, community_slug, records_fetched, status)
       VALUES (?, ?, ?, 'success')
     `).bind(crypto.randomUUID(), communitySlug, hits.length).run();
 
-    return { ok: true, communitySlug, count: hits.length };
+    return {
+      ok: true,
+      communitySlug,
+      count: hits.length,
+      rawFetched: rawCount,
+      rejectedExternal: rejectedCount,
+      removedStale: deletedCount
+    };
   } catch (err) {
     await env.DB.prepare(`
       INSERT INTO sync_logs (id, community_slug, records_fetched, status, error_message)
       VALUES (?, ?, 0, 'error', ?)
     `).bind(crypto.randomUUID(), communitySlug, err.message).run();
-
     return { ok: false, communitySlug, error: err.message };
   }
 }
@@ -156,6 +247,5 @@ export async function syncAllCommunities(env) {
 
   const resMain = await syncZenodoCommunity(env, mainSlug, 'XR6 Labs HQ – Research Hub');
   const resSassi = await syncZenodoCommunity(env, sassiSlug, 'XR6 BSA – SASSI Academic Programme');
-
   return { main: resMain, sassi: resSassi };
 }
