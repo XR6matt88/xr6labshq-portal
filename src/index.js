@@ -17,6 +17,19 @@ import { syncAllCommunities } from './sync.js';
 const ALLOWED_STATUSES = new Set(['pending', 'active', 'suspended']);
 const ALLOWED_ROLES = new Set(['member', 'secondary_admin', 'admin']);
 const ALLOWED_STUDIO_KINDS = new Set(['tilawah_audio', 'youtube_video', 'notebook_audio']);
+const ALLOWED_TOPIC_GROUPS = new Set([
+  'kesihatan',
+  'teknologi',
+  'sains_bioperubatan',
+  'akademik_sassi',
+  'lain_lain'
+]);
+const ALLOWED_MATERIAL_TYPES = new Set([
+  'poster',
+  'slide_deck',
+  'research_report',
+  'infographic_guide'
+]);
 const MAX_ANNOUNCEMENT_MEDIA_BYTES = 50 * 1024 * 1024; // Had selamat 50 MB setiap fail
 const MAX_ATTACHMENTS_PER_POST = 10;
 
@@ -39,8 +52,24 @@ function isAllowedMediaKey(key) {
   return (
     typeof key === 'string' &&
     !key.includes('..') &&
-    (key.startsWith('announcements/') || key.startsWith('studio-media/'))
+    (
+      key.startsWith('announcements/') ||
+      key.startsWith('studio-media/') ||
+      key.startsWith('knowledge-resources/')
+    )
   );
+}
+
+function sanitiseExternalUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
 }
 
 function extractYouTubeRef(rawUrl) {
@@ -212,6 +241,53 @@ function normaliseStudioMediaRow(row) {
   };
 }
 
+function normaliseKnowledgeResourceRow(row) {
+  let attachments = [];
+  if (row.attachments_json) {
+    try {
+      const parsed = JSON.parse(row.attachments_json);
+      if (Array.isArray(parsed)) {
+        attachments = parsed
+          .filter((a) => a && isAllowedMediaKey(a.key))
+          .map((a) => ({
+            key: a.key,
+            filename: String(a.filename || 'lampiran'),
+            mime: String(a.mime || 'application/octet-stream'),
+            type: String(a.type || detectMediaCategory(a.mime, a.filename))
+          }));
+      }
+    } catch {}
+  }
+
+  if (attachments.length === 0 && row.media_key && isAllowedMediaKey(row.media_key)) {
+    attachments = [
+      {
+        key: row.media_key,
+        filename: row.media_filename || 'lampiran',
+        mime: row.media_mime || 'application/octet-stream',
+        type: detectMediaCategory(row.media_mime, row.media_filename)
+      }
+    ];
+  }
+
+  return {
+    id: row.id,
+    title: row.title,
+    topic_group: row.topic_group || 'lain_lain',
+    material_type: row.material_type || 'poster',
+    source_org: row.source_org || 'XR6 Labs HQ™',
+    mini_note: row.mini_note || '',
+    description: row.description || '',
+    external_url: row.external_url || null,
+    media_key: row.media_key || null,
+    media_filename: row.media_filename || null,
+    media_mime: row.media_mime || null,
+    published_date: row.published_date,
+    created_at: row.created_at,
+    attachments
+  };
+}
+
 async function ensureStudioMediaTable(env) {
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS studio_media (
@@ -236,6 +312,34 @@ async function ensureStudioMediaTable(env) {
   await env.DB.prepare(`
     CREATE INDEX IF NOT EXISTS idx_studio_media_kind_date
       ON studio_media (is_active, media_kind, published_date DESC, created_at DESC)
+  `).run();
+}
+
+async function ensureKnowledgeResourcesTable(env) {
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS knowledge_resources (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      topic_group TEXT NOT NULL DEFAULT 'lain_lain',
+      material_type TEXT NOT NULL DEFAULT 'poster',
+      source_org TEXT NOT NULL DEFAULT 'XR6 Labs HQ™',
+      mini_note TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      external_url TEXT,
+      media_key TEXT,
+      media_filename TEXT,
+      media_mime TEXT,
+      attachments_json TEXT,
+      published_date TEXT NOT NULL,
+      created_by TEXT,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_knowledge_topic_date
+      ON knowledge_resources (is_active, topic_group, material_type, published_date DESC, created_at DESC)
   `).run();
 }
 
@@ -579,7 +683,10 @@ export default {
         const mediaMime = (request.headers.get('X-Media-Mime') || 'application/octet-stream').slice(0, 120);
         const mediaType = detectMediaCategory(mediaMime, mediaFilename);
         const safeName = mediaFilename.replace(/[^a-zA-Z0-9._-]/g, '_') || 'lampiran';
-        const reqFolder = url.searchParams.get('folder') === 'studio-media' ? 'studio-media' : 'announcements';
+        const folderParam = url.searchParams.get('folder');
+        const reqFolder = folderParam === 'studio-media'
+          ? 'studio-media'
+          : (folderParam === 'knowledge-resources' ? 'knowledge-resources' : 'announcements');
         const mediaKey = `${reqFolder}/${crypto.randomUUID()}-${safeName}`;
 
         try {
@@ -802,6 +909,131 @@ export default {
           title,
           mediaType,
           fileCount: uploadedKeysToCleanup.length
+        });
+        return json({ ok: true, id });
+      }
+
+      if (path.startsWith('/api/admin/announcements/') && method === 'PUT') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses ditolak: Sila log masuk sebagai Admin atau Second Admin.' }, 403);
+        }
+
+        const id = path.replace('/api/admin/announcements/', '').trim();
+        if (!id) return json({ ok: false, error: 'ID aktiviti diperlukan.' }, 400);
+
+        const existing = await env.DB.prepare(
+          `SELECT id, media_type, media_key, media_filename FROM announcements WHERE id = ?`
+        ).bind(id).first();
+        if (!existing) {
+          return json({ ok: false, error: 'Rekod aktiviti atau hebahan tidak dijumpai.' }, 404);
+        }
+
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: 'Format JSON suntingan tidak sah.' }, 400);
+        }
+
+        const title = String(body.title || '').trim().slice(0, 200);
+        const category = String(body.category || 'Aktiviti').trim().slice(0, 80) || 'Aktiviti';
+        const description = String(body.description || '').trim().slice(0, 10000);
+        const rawDate = String(body.activity_date || '').trim();
+        const activityDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? rawDate
+          : new Date().toISOString().slice(0, 10);
+
+        if (!title) {
+          return json({ ok: false, error: 'Tajuk aktiviti/hebahan wajib diisi.' }, 400);
+        }
+
+        const incomingAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+        const cleanAttachments = [];
+        for (const item of incomingAttachments.slice(0, MAX_ATTACHMENTS_PER_POST)) {
+          if (!item || typeof item.key !== 'string') continue;
+          const candidateKey = item.key.trim();
+          if (!isAllowedMediaKey(candidateKey)) {
+            return json({ ok: false, error: 'Rujukan key lampiran tidak sah.' }, 400);
+          }
+          const fname = String(item.filename || 'lampiran').slice(0, 180);
+          const fmime = String(item.mime || 'application/octet-stream').slice(0, 120);
+          const ftype = String(item.type || detectMediaCategory(fmime, fname));
+          cleanAttachments.push({ key: candidateKey, filename: fname, mime: fmime, type: ftype });
+        }
+
+        let mediaType = 'none';
+        let mediaKey = null;
+        let mediaFilename = null;
+        let mediaMime = null;
+        if (cleanAttachments.length === 1) {
+          mediaKey = cleanAttachments[0].key;
+          mediaFilename = cleanAttachments[0].filename;
+          mediaMime = cleanAttachments[0].mime;
+          mediaType = cleanAttachments[0].type;
+        } else if (cleanAttachments.length > 1) {
+          mediaType = 'multi';
+          mediaKey = cleanAttachments[0].key;
+          mediaMime = cleanAttachments[0].mime;
+          mediaFilename = JSON.stringify(cleanAttachments);
+        }
+
+        try {
+          await env.DB.prepare(`
+            UPDATE announcements
+            SET title = ?,
+                category = ?,
+                description = ?,
+                media_type = ?,
+                media_key = ?,
+                media_filename = ?,
+                media_mime = ?,
+                activity_date = ?
+            WHERE id = ?
+          `).bind(
+            title,
+            category,
+            description,
+            mediaType,
+            mediaKey,
+            mediaFilename,
+            mediaMime,
+            activityDate,
+            id
+          ).run();
+        } catch (dbErr) {
+          console.error('D1 update announcement error:', dbErr);
+          return json({
+            ok: false,
+            error: `Gagal mengemas kini rekod aktiviti di D1: ${dbErr?.message || 'Ralat D1'}`
+          }, 500);
+        }
+
+        if (env.MEDIA_BUCKET) {
+          const oldKeys = new Set();
+          if (existing.media_key) oldKeys.add(existing.media_key);
+          if (existing.media_type === 'multi' && existing.media_filename) {
+            try {
+              const parsed = JSON.parse(existing.media_filename);
+              if (Array.isArray(parsed)) {
+                parsed.forEach((a) => {
+                  if (a && typeof a.key === 'string') oldKeys.add(a.key);
+                });
+              }
+            } catch {}
+          }
+          const keptKeys = new Set(cleanAttachments.map((a) => a.key));
+          for (const k of oldKeys) {
+            if (!keptKeys.has(k)) {
+              await env.MEDIA_BUCKET.delete(k).catch(() => {});
+            }
+          }
+        }
+
+        await logAudit(env, member.id, 'UPDATE_ANNOUNCEMENT', 'announcement', id, {
+          title,
+          mediaType,
+          fileCount: cleanAttachments.length
         });
         return json({ ok: true, id });
       }
@@ -1136,7 +1368,6 @@ export default {
           }, 500);
         }
 
-        // Padam fail lama yang telah dibuang semasa suntingan daripada R2
         if (env.MEDIA_BUCKET) {
           const oldKeys = new Set();
           if (existing.media_key) oldKeys.add(existing.media_key);
@@ -1202,7 +1433,352 @@ export default {
         return json({ ok: true });
       }
 
-      // 8b. Favicon redirect (robots.txt, sitemap.xml & llms.txt dihidangkan terus dari public/)
+      // 8b. API Sudut Perkongsian Ilmu: Poster Kajian, Slide Deck & Dokumen Report Kajian
+      if (path === '/api/knowledge-resources' && method === 'GET') {
+        await ensureKnowledgeResourcesTable(env);
+        const topic = (url.searchParams.get('topic') || '').trim();
+        const material = (url.searchParams.get('material') || '').trim();
+        const limitRaw = Number(url.searchParams.get('limit') || 0);
+        const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(Math.floor(limitRaw), 100) : 100;
+
+        let query = `
+          SELECT id, title, topic_group, material_type, source_org, mini_note, description,
+                 external_url, media_key, media_filename, media_mime, attachments_json,
+                 published_date, created_at
+          FROM knowledge_resources
+          WHERE is_active = 1
+        `;
+        const params = [];
+        if (topic && ALLOWED_TOPIC_GROUPS.has(topic)) {
+          query += ` AND topic_group = ?`;
+          params.push(topic);
+        }
+        if (material && ALLOWED_MATERIAL_TYPES.has(material)) {
+          query += ` AND material_type = ?`;
+          params.push(material);
+        }
+        query += ` ORDER BY published_date DESC, created_at DESC LIMIT ?`;
+        params.push(limit);
+
+        const { results } = await env.DB.prepare(query).bind(...params).all();
+        const resources = (results || []).map(normaliseKnowledgeResourceRow);
+        return json({ ok: true, resources });
+      }
+
+      if (path === '/api/admin/knowledge-resources/status' && method === 'GET') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses pentadbir diperlukan.' }, 403);
+        }
+
+        let dbReady = false;
+        let dbError = null;
+        try {
+          await ensureKnowledgeResourcesTable(env);
+          await env.DB.prepare(`SELECT COUNT(*) AS total FROM knowledge_resources`).first();
+          dbReady = true;
+        } catch (err) {
+          dbError = err?.message || 'Jadual knowledge_resources gagal diakses.';
+        }
+
+        return json({
+          ok: true,
+          hasMediaBucket: Boolean(env.MEDIA_BUCKET),
+          dbReady,
+          dbError,
+          maxUploadMB: Math.round(MAX_ANNOUNCEMENT_MEDIA_BYTES / (1024 * 1024)),
+          maxFiles: MAX_ATTACHMENTS_PER_POST
+        });
+      }
+
+      if (path === '/api/admin/knowledge-resources' && method === 'POST') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses ditolak: Sila log masuk sebagai Admin atau Second Admin.' }, 403);
+        }
+
+        await ensureKnowledgeResourcesTable(env);
+
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: 'Format JSON tidak sah.' }, 400);
+        }
+
+        const id = crypto.randomUUID();
+        const title = String(body.title || '').trim().slice(0, 200);
+        const topicGroup = ALLOWED_TOPIC_GROUPS.has(String(body.topic_group || '').trim())
+          ? String(body.topic_group).trim()
+          : 'lain_lain';
+        const materialType = ALLOWED_MATERIAL_TYPES.has(String(body.material_type || '').trim())
+          ? String(body.material_type).trim()
+          : 'poster';
+        const sourceOrg = String(body.source_org || 'XR6 Labs HQ™').trim().slice(0, 140) || 'XR6 Labs HQ™';
+        const miniNote = String(body.mini_note || '').trim().slice(0, 280);
+        const description = String(body.description || '').trim().slice(0, 10000);
+        const externalUrl = sanitiseExternalUrl(body.external_url);
+        const rawDate = String(body.published_date || '').trim();
+        const publishedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? rawDate
+          : new Date().toISOString().slice(0, 10);
+
+        if (!title) {
+          return json({ ok: false, error: 'Tajuk poster, slide deck atau laporan wajib diisi.' }, 400);
+        }
+        if (String(body.external_url || '').trim() && !externalUrl) {
+          return json({ ok: false, error: 'Pautan rujukan luaran tidak sah (gunakan http:// atau https://).' }, 400);
+        }
+
+        const incomingAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+        const cleanAttachments = [];
+        const uploadedKeysToCleanup = [];
+
+        for (const item of incomingAttachments.slice(0, MAX_ATTACHMENTS_PER_POST)) {
+          if (!item || typeof item.key !== 'string') continue;
+          const candidateKey = item.key.trim();
+          if (!isAllowedMediaKey(candidateKey)) {
+            return json({ ok: false, error: 'Rujukan key lampiran tidak sah.' }, 400);
+          }
+          const fname = String(item.filename || 'lampiran').slice(0, 180);
+          const fmime = String(item.mime || 'application/octet-stream').slice(0, 120);
+          const ftype = String(item.type || detectMediaCategory(fmime, fname));
+          cleanAttachments.push({ key: candidateKey, filename: fname, mime: fmime, type: ftype });
+          uploadedKeysToCleanup.push(candidateKey);
+        }
+
+        if (cleanAttachments.length === 0 && !externalUrl) {
+          return json({
+            ok: false,
+            error: 'Sila muat naik sekurang-kurangnya satu fail (Poster, Slide Deck atau Dokumen PDF) atau sertakan pautan rujukan.'
+          }, 400);
+        }
+
+        const primaryAtt = cleanAttachments[0] || null;
+        const attachmentsJson = cleanAttachments.length ? JSON.stringify(cleanAttachments) : null;
+
+        try {
+          await env.DB.prepare(`
+            INSERT INTO knowledge_resources (
+              id, title, topic_group, material_type, source_org, mini_note, description,
+              external_url, media_key, media_filename, media_mime, attachments_json,
+              published_date, created_by
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          `).bind(
+            id,
+            title,
+            topicGroup,
+            materialType,
+            sourceOrg,
+            miniNote,
+            description,
+            externalUrl,
+            primaryAtt ? primaryAtt.key : null,
+            primaryAtt ? primaryAtt.filename : null,
+            primaryAtt ? primaryAtt.mime : null,
+            attachmentsJson,
+            publishedDate,
+            member.email
+          ).run();
+        } catch (dbErr) {
+          console.error('D1 insert knowledge_resources error:', dbErr);
+          if (env.MEDIA_BUCKET) {
+            for (const k of uploadedKeysToCleanup) {
+              await env.MEDIA_BUCKET.delete(k).catch(() => {});
+            }
+          }
+          return json({
+            ok: false,
+            error: `Gagal menyimpan sumber ke D1 knowledge_resources: ${dbErr?.message || 'Ralat D1'}`
+          }, 500);
+        }
+
+        await logAudit(env, member.id, 'CREATE_KNOWLEDGE_RESOURCE', 'knowledge_resource', id, {
+          title,
+          topicGroup,
+          materialType,
+          fileCount: cleanAttachments.length
+        });
+        return json({ ok: true, id });
+      }
+
+      if (path.startsWith('/api/admin/knowledge-resources/') && method === 'PUT') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses ditolak: Sila log masuk sebagai Admin atau Second Admin.' }, 403);
+        }
+
+        await ensureKnowledgeResourcesTable(env);
+        const id = path.replace('/api/admin/knowledge-resources/', '').trim();
+        if (!id) return json({ ok: false, error: 'ID sumber diperlukan.' }, 400);
+
+        const existing = await env.DB.prepare(
+          `SELECT id, media_key, attachments_json FROM knowledge_resources WHERE id = ?`
+        ).bind(id).first();
+        if (!existing) {
+          return json({ ok: false, error: 'Rekod sumber tidak dijumpai.' }, 404);
+        }
+
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: 'Format JSON tidak sah.' }, 400);
+        }
+
+        const title = String(body.title || '').trim().slice(0, 200);
+        const topicGroup = ALLOWED_TOPIC_GROUPS.has(String(body.topic_group || '').trim())
+          ? String(body.topic_group).trim()
+          : 'lain_lain';
+        const materialType = ALLOWED_MATERIAL_TYPES.has(String(body.material_type || '').trim())
+          ? String(body.material_type).trim()
+          : 'poster';
+        const sourceOrg = String(body.source_org || 'XR6 Labs HQ™').trim().slice(0, 140) || 'XR6 Labs HQ™';
+        const miniNote = String(body.mini_note || '').trim().slice(0, 280);
+        const description = String(body.description || '').trim().slice(0, 10000);
+        const externalUrl = sanitiseExternalUrl(body.external_url);
+        const rawDate = String(body.published_date || '').trim();
+        const publishedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? rawDate
+          : new Date().toISOString().slice(0, 10);
+
+        if (!title) {
+          return json({ ok: false, error: 'Tajuk sumber wajib diisi.' }, 400);
+        }
+        if (String(body.external_url || '').trim() && !externalUrl) {
+          return json({ ok: false, error: 'Pautan rujukan luaran tidak sah (gunakan http:// atau https://).' }, 400);
+        }
+
+        const incomingAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+        const cleanAttachments = [];
+        for (const item of incomingAttachments.slice(0, MAX_ATTACHMENTS_PER_POST)) {
+          if (!item || typeof item.key !== 'string') continue;
+          const candidateKey = item.key.trim();
+          if (!isAllowedMediaKey(candidateKey)) {
+            return json({ ok: false, error: 'Rujukan key lampiran tidak sah.' }, 400);
+          }
+          const fname = String(item.filename || 'lampiran').slice(0, 180);
+          const fmime = String(item.mime || 'application/octet-stream').slice(0, 120);
+          const ftype = String(item.type || detectMediaCategory(fmime, fname));
+          cleanAttachments.push({ key: candidateKey, filename: fname, mime: fmime, type: ftype });
+        }
+
+        if (cleanAttachments.length === 0 && !externalUrl) {
+          return json({
+            ok: false,
+            error: 'Sila kekalkan sekurang-kurangnya satu fail atau sertakan pautan rujukan.'
+          }, 400);
+        }
+
+        const primaryAtt = cleanAttachments[0] || null;
+        const attachmentsJson = cleanAttachments.length ? JSON.stringify(cleanAttachments) : null;
+
+        try {
+          await env.DB.prepare(`
+            UPDATE knowledge_resources
+            SET title = ?,
+                topic_group = ?,
+                material_type = ?,
+                source_org = ?,
+                mini_note = ?,
+                description = ?,
+                external_url = ?,
+                media_key = ?,
+                media_filename = ?,
+                media_mime = ?,
+                attachments_json = ?,
+                published_date = ?
+            WHERE id = ?
+          `).bind(
+            title,
+            topicGroup,
+            materialType,
+            sourceOrg,
+            miniNote,
+            description,
+            externalUrl,
+            primaryAtt ? primaryAtt.key : null,
+            primaryAtt ? primaryAtt.filename : null,
+            primaryAtt ? primaryAtt.mime : null,
+            attachmentsJson,
+            publishedDate,
+            id
+          ).run();
+        } catch (dbErr) {
+          console.error('D1 update knowledge_resources error:', dbErr);
+          return json({
+            ok: false,
+            error: `Gagal mengemas kini rekod sumber di D1: ${dbErr?.message || 'Ralat D1'}`
+          }, 500);
+        }
+
+        if (env.MEDIA_BUCKET) {
+          const oldKeys = new Set();
+          if (existing.media_key) oldKeys.add(existing.media_key);
+          if (existing.attachments_json) {
+            try {
+              const parsed = JSON.parse(existing.attachments_json);
+              if (Array.isArray(parsed)) {
+                parsed.forEach((a) => {
+                  if (a && typeof a.key === 'string') oldKeys.add(a.key);
+                });
+              }
+            } catch {}
+          }
+          const keptKeys = new Set(cleanAttachments.map((a) => a.key));
+          for (const k of oldKeys) {
+            if (!keptKeys.has(k)) {
+              await env.MEDIA_BUCKET.delete(k).catch(() => {});
+            }
+          }
+        }
+
+        await logAudit(env, member.id, 'UPDATE_KNOWLEDGE_RESOURCE', 'knowledge_resource', id, {
+          title,
+          topicGroup,
+          materialType,
+          fileCount: cleanAttachments.length
+        });
+        return json({ ok: true, id });
+      }
+
+      if (path.startsWith('/api/admin/knowledge-resources/') && method === 'DELETE') {
+        const member = await getCurrentMember(request, env);
+        if (!member || (member.role !== 'admin' && member.role !== 'secondary_admin')) {
+          return json({ ok: false, error: 'Akses ditolak.' }, 403);
+        }
+
+        await ensureKnowledgeResourcesTable(env);
+        const id = path.replace('/api/admin/knowledge-resources/', '').trim();
+        const existing = await env.DB.prepare(
+          `SELECT media_key, attachments_json FROM knowledge_resources WHERE id = ?`
+        ).bind(id).first();
+
+        if (existing && env.MEDIA_BUCKET) {
+          const keysToDelete = new Set();
+          if (existing.media_key) keysToDelete.add(existing.media_key);
+          if (existing.attachments_json) {
+            try {
+              const parsed = JSON.parse(existing.attachments_json);
+              if (Array.isArray(parsed)) {
+                parsed.forEach((a) => {
+                  if (a && typeof a.key === 'string') keysToDelete.add(a.key);
+                });
+              }
+            } catch {}
+          }
+          for (const k of keysToDelete) {
+            await env.MEDIA_BUCKET.delete(k).catch(() => {});
+          }
+        }
+
+        await env.DB.prepare(`DELETE FROM knowledge_resources WHERE id = ?`).bind(id).run();
+        await logAudit(env, member.id, 'DELETE_KNOWLEDGE_RESOURCE', 'knowledge_resource', id, {});
+        return json({ ok: true });
+      }
+
+      // 8c. Favicon redirect (robots.txt, sitemap.xml & llms.txt dihidangkan terus dari public/)
       if (path === '/favicon.ico') {
         return Response.redirect(new URL('/assets/xr6-hq-logo.svg', request.url).toString(), 301);
       }
