@@ -210,6 +210,40 @@
       </div>
     </section>
 
+    <!-- NOTA MINI PENYIARAN: SUDUT PERKONGSIAN ILMU & POSTER KAJIAN -->
+    <section class="rounded-xl p-5 sm:p-7 mb-8 border border-[#D7B46A]/45 bg-[#0E1F1B] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A3831] pb-3.5">
+        <div>
+          <p id="krMiniSectionEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-[#39E58C]">
+            Nota Mini Penyiaran &bull; Sudut Perkongsian Ilmu
+          </p>
+          <h2 id="krMiniSectionTitle" class="text-base sm:text-xl font-bold text-white mt-0.5">
+            Poster Kajian, Slide Deck &amp; Laporan Penyelidikan Terkini
+          </h2>
+        </div>
+        <a href="/announcements#sudut-ilmu" id="krMiniViewAll"
+          class="px-3.5 py-2 rounded-lg bg-[#081210] border border-[#D7B46A]/60 text-[#D7B46A] text-xs font-bold hover:bg-[#132924] transition shrink-0">
+          Buka Semua di Aktiviti &amp; Hebahan &rarr;
+        </a>
+      </div>
+
+      <!-- Pintasan Kumpulan Topik -->
+      <div class="flex flex-wrap items-center gap-2 text-[11px]">
+        <span id="krMiniTopicLabel" class="text-gray-400 font-semibold">Kumpulan Topik:</span>
+        <a href="/announcements?topik=kesihatan#sudut-ilmu" class="px-2.5 py-1 rounded-lg bg-[#081210] border border-[#39E58C]/40 text-[#39E58C] hover:bg-[#132924] transition">Tips Kesihatan</a>
+        <a href="/announcements?topik=teknologi#sudut-ilmu" class="px-2.5 py-1 rounded-lg bg-[#081210] border border-sky-500/40 text-sky-300 hover:bg-[#132924] transition">Kajian Teknologi</a>
+        <a href="/announcements?topik=sains_bioperubatan#sudut-ilmu" class="px-2.5 py-1 rounded-lg bg-[#081210] border border-purple-500/40 text-purple-200 hover:bg-[#132924] transition">Sains &amp; Bioperubatan</a>
+        <a href="/announcements?topik=akademik_sassi#sudut-ilmu" class="px-2.5 py-1 rounded-lg bg-[#081210] border border-[#D7B46A]/40 text-[#D7B46A] hover:bg-[#132924] transition">Akademik &amp; SASSI</a>
+      </div>
+
+      <!-- Senarai Pautan Nota Mini Terus ke /announcements?sumber=ID#sudut-ilmu -->
+      <div id="homeKnowledgeMiniList" class="space-y-2.5">
+        <div class="p-4 rounded-xl bg-[#081210] border border-[#1A3831] text-xs text-gray-400">
+          Memuatkan nota mini penyiaran poster &amp; bahan ilmu...
+        </div>
+      </div>
+    </section>
+
     <!-- Kad Teras Utama -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
       <a href="/research-engineering" class="rounded-xl bg-[#0E1F1B] border border-[#1A3831] hover:border-[#39E58C]/50 p-6 block space-y-2.5 transition">
@@ -272,6 +306,14 @@
 
   <script>
     (function() {
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function toArabicDigits(num) {
         var digits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
         return String(num).replace(/\d/g, function(d) { return digits[Number(d)]; });
@@ -304,6 +346,7 @@
       updateClock();
 
       var lang = 'BM';
+      var cachedMiniResources = [];
       var dict = {
         BM: {
           btnLang: 'BM | EN',
@@ -317,6 +360,12 @@
           heroDesc: 'Di XR6 Labs HQ, kami mendakap keteguhan forged hardened steel dalam mempertahankan kebenaran sains dan teknologi, serta kelembutan berkasih sayang dalam jalinan silaturrahim sesama makhluk demi kemaslahatan ummah.',
           btnExplore: 'Terokai Penyelidikan',
           btnRegister: 'Daftar Ahli Penyelidik',
+          krEyebrow: 'Nota Mini Penyiaran • Sudut Perkongsian Ilmu',
+          krTitle: 'Poster Kajian, Slide Deck & Laporan Penyelidikan Terkini',
+          krViewAll: 'Buka Semua di Aktiviti & Hebahan →',
+          krTopicLabel: 'Kumpulan Topik:',
+          krAction: 'Lihat di Aktiviti & Hebahan →',
+          krEmpty: 'Belum ada poster kajian atau slide deck disiarkan. Layari halaman Aktiviti & Hebahan untuk menyemak arkib Sudut Perkongsian Ilmu.',
           card1Desc: 'Meneroka sempadan baharu dalam AI terdesentralisasi, keselamatan kriptografi, pengkomputeran lestari (Eco-Compute) dan kejuruteraan bioperubatan.',
           card2Desc: 'Penyelidikan akademik berwibawa, integrasi komuniti Zenodo, serta kelestarian pendidikan tinggi melalui XR6 BSA – SASSI.',
           reflectionDesc: 'Menyepadukan kecanggihan sains, kemajuan teknologi digital, dan kejuruteraan moden yang diselaraskan dengan pandangan alam (worldview) Tauhid yang murni, menegakkan keadilan, serta kasih sayang yang melimpah.'
@@ -333,11 +382,79 @@
           heroDesc: 'At XR6 Labs HQ, we uphold the resilience of forged hardened steel in defending scientific and technological truth, paired with heartfelt compassion in fostering silaturrahim across humanity.',
           btnExplore: 'Explore Research',
           btnRegister: 'Register Researcher',
+          krEyebrow: 'Broadcast Mini Notes • Knowledge Sharing Corner',
+          krTitle: 'Latest Research Posters, Slide Decks & Reports',
+          krViewAll: 'View All in Activities & Bulletins →',
+          krTopicLabel: 'Topic Groups:',
+          krAction: 'Open in Activities →',
+          krEmpty: 'No posters or slide decks published yet. Visit Activities & Bulletins to browse the Knowledge Sharing Corner.',
           card1Desc: 'Pioneering decentralized AI, cryptographic security, eco-sustainable computing (Eco-Compute), and biomedical engineering.',
           card2Desc: 'Open academic research, Zenodo community integration, and higher education support via XR6 BSA – SASSI.',
           reflectionDesc: 'Harmonizing advanced science, modern digital computing, and engineering with the pure worldview of Tauhid, upholding justice and universal compassion.'
         }
       };
+
+      var topicLabels = {
+        kesihatan: 'Tips Kesihatan',
+        teknologi: 'Kajian Teknologi',
+        sains_bioperubatan: 'Sains & Bioperubatan',
+        akademik_sassi: 'Akademik & SASSI',
+        lain_lain: 'Lain-lain'
+      };
+
+      var materialLabels = {
+        poster: 'Poster Kajian',
+        slide_deck: 'Slide Deck',
+        research_report: 'Report Kajian',
+        infographic_guide: 'Infografik'
+      };
+
+      function renderHomeMiniResources() {
+        var box = document.getElementById('homeKnowledgeMiniList');
+        var t = dict[lang];
+        if (!cachedMiniResources.length) {
+          box.innerHTML =
+            '<a href="/announcements#sudut-ilmu" class="block p-4 rounded-xl bg-[#081210] border border-[#1A3831] hover:border-[#D7B46A]/60 transition">' +
+              '<p class="text-xs text-gray-300 leading-relaxed">' + escapeHtml(t.krEmpty) + '</p>' +
+            '</a>';
+          return;
+        }
+
+        box.innerHTML = cachedMiniResources.map(function(item) {
+          var topicName = topicLabels[item.topic_group] || 'Lain-lain';
+          var matName = materialLabels[item.material_type] || 'Bahan Ilmu';
+          var snippet = item.mini_note || item.description || (item.source_org || 'XR6 Labs HQ™');
+          var targetHref = '/announcements?sumber=' + encodeURIComponent(item.id) + '#sudut-ilmu';
+
+          return (
+            '<a href="' + targetHref + '" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-[#081210] border border-[#1A3831] hover:border-[#39E58C]/60 hover:bg-[#0B1C18] transition group">' +
+              '<div class="min-w-0 flex-1 space-y-1">' +
+                '<div class="flex flex-wrap items-center gap-1.5 text-[10px]">' +
+                  '<span class="px-2 py-0.5 rounded-full bg-[#132924] border border-[#39E58C]/40 text-[#39E58C] font-bold">' + escapeHtml(topicName) + '</span>' +
+                  '<span class="px-2 py-0.5 rounded bg-[#0E1F1B] border border-[#D7B46A]/40 text-[#D7B46A] font-semibold">' + escapeHtml(matName) + '</span>' +
+                  '<span class="text-gray-400 font-mono">' + escapeHtml(item.published_date || '') + '</span>' +
+                '</div>' +
+                '<h3 class="text-xs sm:text-sm font-bold text-white group-hover:text-[#39E58C] transition truncate">' + escapeHtml(item.title) + '</h3>' +
+                '<p class="text-[11px] sm:text-xs text-gray-400 truncate">' + escapeHtml(snippet) + '</p>' +
+              '</div>' +
+              '<span class="shrink-0 text-[11px] font-bold text-[#D7B46A] group-hover:text-[#39E58C] transition">' +
+                escapeHtml(t.krAction) +
+              '</span>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
+      async function loadHomeKnowledgeMiniNotes() {
+        try {
+          var res = await fetch('/api/knowledge-resources?limit=6');
+          var data = await res.json();
+          if (res.ok && data && data.ok && Array.isArray(data.resources)) {
+            cachedMiniResources = data.resources;
+          }
+        } catch (e) {}
+        renderHomeMiniResources();
+      }
 
       document.getElementById('btnLanguage').addEventListener('click', function() {
         lang = lang === 'BM' ? 'EN' : 'BM';
@@ -355,10 +472,17 @@
         document.getElementById('heroDesc').textContent = t.heroDesc;
         document.getElementById('btnExplore').textContent = t.btnExplore;
         document.getElementById('btnRegister').textContent = t.btnRegister;
+        document.getElementById('krMiniSectionEyebrow').textContent = t.krEyebrow;
+        document.getElementById('krMiniSectionTitle').textContent = t.krTitle;
+        document.getElementById('krMiniViewAll').textContent = t.krViewAll;
+        document.getElementById('krMiniTopicLabel').textContent = t.krTopicLabel;
         document.getElementById('card1Desc').textContent = t.card1Desc;
         document.getElementById('card2Desc').textContent = t.card2Desc;
         document.getElementById('reflectionDesc').textContent = t.reflectionDesc;
+        renderHomeMiniResources();
       });
+
+      loadHomeKnowledgeMiniNotes();
     })();
   </script>
 </body>
