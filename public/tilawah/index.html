@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Tilawah, YouTube &amp; Audio Overview – XR6 Labs HQ™</title>
-  <meta name="description" content="Siaran rasmi rakaman bacaan Al-Quran daripada Tilawah Studio, perkongsian video &amp; playlist YouTube, dan Audio Overview (Google NotebookLM) di XR6 Labs HQ™ dengan sokongan main latar belakang dan muat turun." />
+  <title>Studio Tilawah (Audio Sahaja) &amp; Perkongsian YouTube – XR6 Labs HQ™</title>
+  <meta name="description" content="Siaran rasmi rakaman fail audio Tilawah Studio dan Audio Overview (NotebookLM) yang diasingkan secara khusus daripada kumpulan video &amp; playlist YouTube di XR6 Labs HQ™." />
   <link rel="icon" type="image/svg+xml" href="/assets/xr6-hq-logo.svg" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,10 +48,18 @@
         <p class="text-xs font-bold uppercase tracking-widest text-[#D7B46A]">Studio Tilawah &amp; Arkib Penyiaran Digital</p>
         <p class="font-serif text-xl sm:text-2xl text-[#D7B46A]" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold text-white">Tilawah Al-Quran, Perkongsian YouTube &amp; Audio Overview</h1>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Studio Tilawah (Audio Sahaja) &amp; Senarai YouTube</h1>
       <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-        Dengarkan rakaman bacaan Al-Quran daripada <strong>Tilawah Studio</strong>, tonton video atau senarai main (<em>playlist</em>) <strong>YouTube</strong>, serta ikuti siaran <strong>Audio Overview (Google NotebookLM)</strong>. Audio studio terus dimainkan di latar belakang walaupun anda menukar tab atau membuka aplikasi lain, dan boleh dimuat turun terus.
+        Dengarkan siaran <strong>Fail Audio Sahaja</strong> (Tilawah Studio &amp; Audio Overview NotebookLM) dan tonton kumpulan <strong>Video &amp; Playlist YouTube</strong> yang dipaparkan dalam senarai kumpulan berasingan. Fail audio menyokong main latar belakang serta muat turun terus.
       </p>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <a href="#audioGroupSection" class="px-3 py-1.5 rounded-lg bg-[#081210] border border-[#D7B46A]/50 text-[#D7B46A] text-xs font-semibold hover:bg-[#132924]">
+          Terus ke Kumpulan Audio Sahaja &darr;
+        </a>
+        <a href="#youtubeGroupSection" class="px-3 py-1.5 rounded-lg bg-[#081210] border border-red-500/50 text-red-300 text-xs font-semibold hover:bg-red-950/50">
+          Terus ke Kumpulan YouTube &darr;
+        </a>
+      </div>
     </section>
 
     <!-- PEMAIN MEDIA UTAMA (SPOTLIGHT STAGE - KEKAL DALAM DOM SUPAYA TIDAK PUTUS PLAYBACK) -->
@@ -71,7 +79,7 @@
             </span>
           </div>
           <h2 id="stageTitle" class="text-lg sm:text-2xl font-bold text-white break-words">
-            Pilih mana-mana siaran atau fail di bawah untuk mula memainkan
+            Pilih mana-mana fail audio atau video/playlist di bawah untuk mula memainkan
           </h2>
           <p id="stageSource" class="text-xs text-[#39E58C] font-medium"></p>
         </div>
@@ -79,7 +87,7 @@
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a id="stageDownloadBtn" href="#" target="_blank" rel="noopener"
             class="hidden px-3.5 py-2 rounded-lg bg-[#FF6A00] text-[#081210] font-bold text-xs hover:opacity-90 transition">
-            ⬇ Muat Turun Fail
+            &darr; Muat Turun Audio
           </a>
           <a id="stageYoutubeOpenBtn" href="#" target="_blank" rel="noopener"
             class="hidden px-3.5 py-2 rounded-lg bg-red-600 text-white font-bold text-xs hover:opacity-90 transition">
@@ -89,9 +97,9 @@
       </div>
 
       <!-- Keadaan Kosong Awal -->
-      <div id="stageEmptyState" class="py-10 text-center space-y-2 rounded-xl bg-[#081210] border border-[#1A3831]">
-        <p class="text-sm font-semibold text-gray-200">Tiada trek sedang dimainkan.</p>
-        <p class="text-xs text-gray-400">Pilih daripada senarai mengikut jenis di bawah untuk memulakan video, playlist YouTube atau audio.</p>
+      <div id="stageEmptyState" class="py-9 text-center space-y-2 rounded-xl bg-[#081210] border border-[#1A3831]">
+        <p class="text-sm font-semibold text-gray-200">Tiada trek atau video sedang dimainkan.</p>
+        <p class="text-xs text-gray-400">Pilih daripada <strong>Kumpulan Fail Audio Sahaja</strong> atau <strong>Kumpulan Video &amp; Playlist YouTube</strong> di bawah.</p>
       </div>
 
       <!-- Pemain YouTube (Video & Playlist 16:9 Responsif) -->
@@ -105,7 +113,7 @@
             allowfullscreen></iframe>
         </div>
         <p class="text-[11px] text-gray-400">
-          Tip Playlist: Tekan ikon senarai (≡) di penjuru atas kanan pemain YouTube untuk memilih mana-mana video dalam playlist. Di telefon pintar, tekan <strong>Buka di YouTube &nearr;</strong> jika mahu dengar sambil bertukar aplikasi.
+          Tip Playlist: Tekan ikon senarai (&equiv;) di penjuru atas kanan pemain YouTube untuk memilih mana-mana video dalam playlist.
         </p>
       </div>
 
@@ -115,7 +123,7 @@
           <video id="spotlightVideo" controls playsinline preload="metadata" class="w-full max-h-[480px] mx-auto"></video>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-gray-400">Tip: Gunakan mod Picture-in-Picture (PiP) untuk kekal menonton semasa membuka aplikasi lain.</span>
+          <span class="text-gray-400">Gunakan mod Picture-in-Picture (PiP) untuk menonton sambil membuka tab lain.</span>
           <button type="button" id="pipVideoBtn"
             class="px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#37DDF4]/50 text-[#37DDF4] font-semibold hover:bg-[#132924] cursor-pointer">
             Tetingkap Terapung (PiP)
@@ -131,11 +139,11 @@
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="prevTrackBtn"
               class="px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-gray-200 hover:border-[#39E58C] cursor-pointer">
-              &laquo; Sebelum
+              &laquo; Audio Sebelum
             </button>
             <button type="button" id="nextTrackBtn"
               class="px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-gray-200 hover:border-[#39E58C] cursor-pointer">
-              Seterusnya &raquo;
+              Audio Seterusnya &raquo;
             </button>
             <button type="button" id="loopToggleBtn"
               class="px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-gray-300 hover:border-[#D7B46A] cursor-pointer">
@@ -143,7 +151,7 @@
             </button>
             <button type="button" id="autoNextToggleBtn"
               class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-[#39E58C]/50 text-[#39E58C] cursor-pointer">
-              Auto-Teruskan: Aktif
+              Auto-Teruskan Audio: Aktif
             </button>
           </div>
           <span id="audioTrackStatus" class="text-[11px] font-mono text-gray-400"></span>
@@ -152,7 +160,7 @@
 
       <!-- Senarai Fail Lampiran Tambahan bagi Item Semasa (jika multi-fail) -->
       <div id="stageAttachmentSwitchers" class="hidden space-y-2 pt-1">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Fail Dalam Siaran Ini (Klik untuk main atau muat turun):</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Trek / Fail Dalam Siaran Ini:</p>
         <div id="stageAttachmentList" class="flex flex-wrap gap-2"></div>
       </div>
 
@@ -187,15 +195,15 @@
       <form id="studioMediaForm" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs text-gray-300 mb-1">Jenis Siaran *</label>
+            <label class="block text-xs text-gray-300 mb-1">Kumpulan / Jenis Siaran *</label>
             <select id="mediaKindInput" class="w-full px-3 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]">
-              <option value="tilawah_audio">Tilawah Al-Quran (Studio Audio)</option>
+              <option value="tilawah_audio">Tilawah Al-Quran (Fail Audio Sahaja)</option>
+              <option value="notebook_audio">Audio Overview NotebookLM (Fail Audio Sahaja)</option>
               <option value="youtube_video">Perkongsian Video / Playlist YouTube</option>
-              <option value="notebook_audio">Audio Overview (Google NotebookLM)</option>
             </select>
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs text-gray-300 mb-1">Tajuk Surah / Video / Playlist / Topik *</label>
+            <label class="block text-xs text-gray-300 mb-1">Tajuk Surah / Siaran Audio / Video / Playlist *</label>
             <input type="text" id="titleInput" required placeholder="Contoh: Surah Al-Mulk (Ayat 1–30) – Rakaman Tilawah Studio"
               class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]" />
           </div>
@@ -204,7 +212,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
             <label class="block text-xs text-gray-300 mb-1">Qari / Sumber / Saluran</label>
-            <input type="text" id="sourceInput" placeholder="Contoh: Tilawah Studio XR6 / Saluran YouTube / Google NotebookLM"
+            <input type="text" id="sourceInput" placeholder="Contoh: Tilawah Studio XR6 / Google NotebookLM / YouTube XR6"
               class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]" />
           </div>
           <div>
@@ -214,10 +222,11 @@
           </div>
         </div>
 
-        <div id="youtubeFieldWrap" class="p-4 rounded-xl bg-[#081210] border border-[#1A3831] space-y-1.5">
-          <label class="block text-xs font-semibold text-red-300">Pautan Video atau Playlist YouTube (Pilihan / Wajib untuk Video YouTube)</label>
+        <!-- Ruangan Pautan YouTube (Ditunjukkan KHUSUS apabila memilih Perkongsian Video/Playlist YouTube) -->
+        <div id="youtubeFieldWrap" class="hidden p-4 rounded-xl bg-[#081210] border border-red-500/40 space-y-1.5">
+          <label class="block text-xs font-semibold text-red-300">Pautan Video atau Playlist YouTube *</label>
           <input type="url" id="youtubeUrlInput" placeholder="https://www.youtube.com/playlist?list=... atau https://www.youtube.com/watch?v=..."
-            class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]" />
+            class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-red-400" />
           <p class="text-[11px] text-gray-400">Menyokong pautan <strong>Playlist YouTube</strong> (<code>playlist?list=...</code>, <code>watch?v=...&amp;list=...</code>), video tunggal, Shorts, Live, dan <code>youtu.be</code>.</p>
         </div>
 
@@ -231,22 +240,23 @@
         <div id="existingFilesWrap" class="hidden p-4 rounded-xl bg-[#081210] border border-[#37DDF4]/50 space-y-2.5">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-bold text-[#37DDF4]">Fail Sedia Ada Dalam Siaran Ini</span>
-            <span class="text-[11px] text-gray-400">Fail yang dibuang akan dipadam daripada R2 selepas anda tekan Simpan Perubahan.</span>
+            <span class="text-[11px] text-gray-400">Fail yang dibuang akan dipadam daripada R2 selepas tekan Simpan Perubahan.</span>
           </div>
           <div id="existingFilesList" class="space-y-1.5"></div>
         </div>
 
-        <div class="p-4 rounded-xl bg-[#081210] border border-dashed border-[#D7B46A]/60 space-y-3">
+        <!-- Ruangan Muat Naik Fail (Audio Sahaja untuk Tilawah/NotebookLM; Video Pilihan untuk YouTube) -->
+        <div id="fileUploadWrap" class="p-4 rounded-xl bg-[#081210] border border-dashed border-[#D7B46A]/60 space-y-3">
           <div>
-            <label class="block text-xs font-bold text-[#D7B46A]">
-              Muat Naik Fail Baharu: Audio Tilawah Studio, Audio Overview NotebookLM atau Video/Dokumen (Maks 10 fail × 50 MB)
+            <label id="uploadModeTitle" class="block text-xs font-bold text-[#D7B46A]">
+              Muat Naik Fail Audio Sahaja (Maks 10 fail &times; 50 MB)
             </label>
-            <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
-              Fail yang dimuat naik ke sini boleh dimainkan terus di latar belakang oleh pelawat portal dan tersedia untuk <strong>Muat Turun</strong>. Tip Android: Jika fail daripada Google Drive gagal dibaca pelayar, simpan ke folder <em>Downloads</em> dahulu.
+            <p id="uploadModeDesc" class="text-[11px] text-gray-400 mt-1 leading-relaxed">
+              Mod Tilawah &amp; Audio Overview dikhaskan untuk <strong>fail audio sahaja</strong> (MP3, WAV, M4A, AAC, OGG, FLAC, OPUS). Fail audio terus dimainkan di latar belakang dan tersedia untuk Muat Turun.
             </p>
           </div>
 
-          <input type="file" id="studioFileInput" multiple accept="audio/*,video/*,.pdf,.doc,.docx,.txt,.md,.zip"
+          <input type="file" id="studioFileInput" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus"
             class="block w-full text-xs text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FF6A00] file:text-[#081210] hover:file:opacity-90 cursor-pointer pt-1" />
 
           <div id="queuedFilesWrap" class="hidden space-y-2 pt-2 border-t border-[#1A3831]">
@@ -269,38 +279,70 @@
       </form>
     </section>
 
-    <!-- PENAPIS JENIS FAIL & SENARAI PILIHAN -->
-    <section class="space-y-4">
-      <div class="xr6-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2" id="filterTabs">
-          <button type="button" data-kind="all"
-            class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#39E58C] text-[#081210] border-[#39E58C]">
-            Semua Fail (<span id="countAll">0</span>)
-          </button>
-          <button type="button" data-kind="tilawah_audio"
-            class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-[#D7B46A]">
-            📖 Tilawah Al-Quran (<span id="countTilawah">0</span>)
-          </button>
-          <button type="button" data-kind="youtube_video"
-            class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-red-400">
-            ▶ Video &amp; Playlist YouTube (<span id="countYoutube">0</span>)
-          </button>
-          <button type="button" data-kind="notebook_audio"
-            class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-[#37DDF4]">
-            🎧 Audio Overview NotebookLM (<span id="countNotebook">0</span>)
-          </button>
-        </div>
-
-        <div class="w-full lg:w-72">
-          <input type="search" id="searchInput" placeholder="Cari tajuk, surah, qari atau fail..."
-            class="w-full px-3.5 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]" />
-        </div>
+    <!-- PENAPIS KUMPULAN -->
+    <section class="xr6-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" id="filterTabs">
+        <button type="button" data-kind="all"
+          class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#39E58C] text-[#081210] border-[#39E58C]">
+          Semua Kumpulan (<span id="countAll">0</span>)
+        </button>
+        <button type="button" data-kind="audio_only"
+          class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-[#D7B46A]">
+          Fail Audio Sahaja (<span id="countAudioOnly">0</span>)
+        </button>
+        <button type="button" data-kind="tilawah_audio"
+          class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-[#D7B46A]">
+          Tilawah Studio (<span id="countTilawah">0</span>)
+        </button>
+        <button type="button" data-kind="notebook_audio"
+          class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-[#37DDF4]">
+          Audio Overview NotebookLM (<span id="countNotebook">0</span>)
+        </button>
+        <button type="button" data-kind="youtube_video"
+          class="filter-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-[#081210] text-gray-200 border-[#1A3831] hover:border-red-400">
+          Video &amp; Playlist YouTube (<span id="countYoutube">0</span>)
+        </button>
       </div>
 
-      <div id="mediaFeed" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="md:col-span-2 xr6-card p-8 text-center text-xs text-gray-400">
-          Memuatkan senarai rakaman Tilawah Studio, Video YouTube &amp; Audio Overview...
+      <div class="w-full lg:w-72">
+        <input type="search" id="searchInput" placeholder="Cari tajuk, surah, qari atau saluran..."
+          class="w-full px-3.5 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]" />
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- KUMPULAN 1 (BERASINGAN): SENARAI FAIL AUDIO SAHAJA                    -->
+    <!-- ===================================================================== -->
+    <section id="audioGroupSection" class="space-y-4 scroll-mt-24">
+      <div class="xr6-card p-5 border-l-4 border-l-[#D7B46A] bg-[#0B1C18]/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#D7B46A]">Kumpulan 01 &bull; Arkib Audio Terasing</p>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Senarai Fail Audio Sahaja (Tilawah &amp; Audio Overview)</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Fail audio tulen (MP3 / WAV / M4A / OGG) dipaparkan dalam kumpulan senarai tersendiri berasingan daripada YouTube.</p>
         </div>
+        <span id="audioGroupBadge" class="px-3 py-1 rounded-lg bg-[#081210] border border-[#D7B46A]/50 text-[#D7B46A] text-xs font-mono">0 Siaran Audio</span>
+      </div>
+
+      <div id="audioGroupContainer" class="space-y-5">
+        <div class="xr6-card p-6 text-center text-xs text-gray-400">Memuatkan senarai fail audio...</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- KUMPULAN 2 (BERASINGAN): SENARAI VIDEO & PLAYLIST YOUTUBE             -->
+    <!-- ===================================================================== -->
+    <section id="youtubeGroupSection" class="space-y-4 scroll-mt-24">
+      <div class="xr6-card p-5 border-l-4 border-l-red-500 bg-[#0B1C18]/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-red-300">Kumpulan 02 &bull; Siaran Visual &amp; Playlist</p>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Senarai Video &amp; Playlist YouTube</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Koleksi video tunggal dan senarai main (<em>playlist</em>) YouTube dalam kumpulan paparan tersendiri.</p>
+        </div>
+        <span id="youtubeGroupBadge" class="px-3 py-1 rounded-lg bg-[#081210] border border-red-500/50 text-red-300 text-xs font-mono">0 Video / Playlist</span>
+      </div>
+
+      <div id="youtubeGroupContainer" class="space-y-3">
+        <div class="xr6-card p-6 text-center text-xs text-gray-400">Memuatkan senarai video &amp; playlist YouTube...</div>
       </div>
     </section>
   </main>
@@ -322,7 +364,6 @@
 
     let isAuthorizedAdmin = false;
     let allItems = [];
-    let filteredItems = [];
     let activeKindFilter = 'all';
     let currentPlayingItemId = null;
     let currentAttachmentIndex = 0;
@@ -348,10 +389,27 @@
     function detectClientMediaType(mime, filename) {
       const m = String(mime || '').toLowerCase();
       const ext = String(filename || '').toLowerCase().split('.').pop() || '';
-      if (m.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'].includes(ext)) return 'image';
       if (m.startsWith('audio/') || ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac', 'opus'].includes(ext)) return 'audio';
       if (m.startsWith('video/') || ['mp4', 'webm', 'mov', 'm4v'].includes(ext)) return 'video';
+      if (m.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'].includes(ext)) return 'image';
       return 'document';
+    }
+
+    function getAudioAttachmentsOnly(item) {
+      const list = Array.isArray(item?.attachments) ? item.attachments : [];
+      return list
+        .map((att, rawIdx) => ({ att, rawIdx }))
+        .filter(({ att }) => (att.type || detectClientMediaType(att.mime, att.filename)) === 'audio');
+    }
+
+    function isAudioKindItem(item) {
+      return item && (item.media_kind === 'tilawah_audio' || item.media_kind === 'notebook_audio');
+    }
+
+    function isYoutubeKindItem(item) {
+      if (!item) return false;
+      if (item.media_kind === 'youtube_video') return true;
+      return Boolean(item.youtube_url || item.youtube_id || item.youtube_playlist_id);
     }
 
     function getKindMeta(kind) {
@@ -364,7 +422,7 @@
       }
       if (kind === 'youtube_video') {
         return {
-          label: 'Video YouTube',
+          label: 'Video / Playlist YouTube',
           cls: 'bg-red-950/80 text-red-300 border-red-500/45',
           defaultSource: 'Perkongsian YouTube'
         };
@@ -414,20 +472,47 @@
       box.classList.remove('hidden');
     }
 
-    document.getElementById('mediaKindInput').addEventListener('change', function() {
+    function syncAdminFormMode() {
+      const kind = document.getElementById('mediaKindInput').value;
       const titleInput = document.getElementById('titleInput');
       const sourceInput = document.getElementById('sourceInput');
-      if (this.value === 'tilawah_audio') {
-        titleInput.placeholder = 'Contoh: Surah Al-Mulk (Ayat 1–30) – Rakaman Tilawah Studio';
-        sourceInput.placeholder = 'Contoh: Dr. Mohd Rahmat Nasyaa • Tilawah Studio';
-      } else if (this.value === 'youtube_video') {
+      const ytWrap = document.getElementById('youtubeFieldWrap');
+      const ytInput = document.getElementById('youtubeUrlInput');
+      const fileInput = document.getElementById('studioFileInput');
+      const uploadTitle = document.getElementById('uploadModeTitle');
+      const uploadDesc = document.getElementById('uploadModeDesc');
+
+      if (kind === 'youtube_video') {
+        ytWrap.classList.remove('hidden');
         titleInput.placeholder = 'Contoh: Tadabbur & Perkongsian Playlist YouTube';
         sourceInput.placeholder = 'Contoh: Saluran YouTube XR6';
+        fileInput.setAttribute('accept', 'video/*,.mp4,.webm,.mov,.m4v');
+        uploadTitle.textContent = 'Muat Naik Fail Video MP4/WebM (Pilihan jika tiada pautan YouTube)';
+        uploadDesc.textContent = 'Masukkan pautan Video atau Playlist YouTube di atas, atau muat naik fail video terus (maks 10 fail × 50 MB).';
       } else {
-        titleInput.placeholder = 'Contoh: Audio Overview – Ringkasan Penyelidikan NotebookLM';
-        sourceInput.placeholder = 'Contoh: Google NotebookLM Audio Overview';
+        ytWrap.classList.add('hidden');
+        ytInput.value = '';
+        fileInput.setAttribute('accept', 'audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus');
+        uploadTitle.textContent = 'Muat Naik Fail Audio Sahaja (Maks 10 fail × 50 MB)';
+        uploadDesc.innerHTML = 'Mod ini dikhaskan untuk <strong>fail audio sahaja</strong> (MP3, WAV, M4A, AAC, OGG, FLAC, OPUS). Audio akan dipaparkan dalam kumpulan Senarai Audio Sahaja yang berasingan daripada YouTube.';
+
+        if (kind === 'tilawah_audio') {
+          titleInput.placeholder = 'Contoh: Surah Al-Mulk (Ayat 1–30) – Rakaman Tilawah Studio';
+          sourceInput.placeholder = 'Contoh: Dr. Mohd Rahmat Nasyaa • Tilawah Studio';
+        } else {
+          titleInput.placeholder = 'Contoh: Audio Overview – Ringkasan Penyelidikan NotebookLM';
+          sourceInput.placeholder = 'Contoh: Google NotebookLM Audio Overview';
+        }
+
+        const prevCount = pendingFiles.length;
+        pendingFiles = pendingFiles.filter((f) => detectClientMediaType(f.type, f.name) === 'audio');
+        if (pendingFiles.length !== prevCount) {
+          renderPendingFiles();
+        }
       }
-    });
+    }
+
+    document.getElementById('mediaKindInput').addEventListener('change', syncAdminFormMode);
 
     function renderExistingFiles() {
       const wrap = document.getElementById('existingFilesWrap');
@@ -480,7 +565,7 @@
 
       const totalMB = (pendingFiles.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)).toFixed(2);
       const totalSelected = existingAttachments.length + pendingFiles.length;
-      summary.textContent = `${pendingFiles.length} fail baharu (${totalMB} MB) • Jumlah keseluruhan: ${totalSelected}/${MAX_ATTACHMENTS}`;
+      summary.textContent = `${pendingFiles.length} fail baharu (${totalMB} MB) • Jumlah: ${totalSelected}/${MAX_ATTACHMENTS}`;
 
       list.innerHTML = pendingFiles.map((file, idx) => {
         const mb = (file.size / (1024 * 1024)).toFixed(2);
@@ -506,7 +591,10 @@
       const incoming = Array.from(this.files || []);
       if (!incoming.length) return;
 
+      const kind = document.getElementById('mediaKindInput').value;
+      const isAudioOnlyKind = kind === 'tilawah_audio' || kind === 'notebook_audio';
       const warnings = [];
+
       for (const file of incoming) {
         if (file.size <= 0) {
           warnings.push(`"${file.name}" kosong (0 bait).`);
@@ -515,6 +603,15 @@
         if (file.size > MAX_MEDIA_BYTES) {
           const mb = (file.size / (1024 * 1024)).toFixed(1);
           warnings.push(`"${file.name}" (${mb} MB) melebihi had 50 MB.`);
+          continue;
+        }
+        const detectedType = detectClientMediaType(file.type, file.name);
+        if (isAudioOnlyKind && detectedType !== 'audio') {
+          warnings.push(`"${file.name}" bukan fail audio (dikesan: ${detectedType}). Mod Tilawah / Audio Overview menerima fail audio sahaja.`);
+          continue;
+        }
+        if (kind === 'youtube_video' && detectedType === 'audio') {
+          warnings.push(`"${file.name}" ialah fail audio. Sila pilih kumpulan Tilawah Studio atau Audio Overview untuk memuat naik audio.`);
           continue;
         }
         const exists = pendingFiles.some((f) => f.name === file.name && f.size === file.size);
@@ -561,10 +658,14 @@
       document.getElementById('studioFileInput').value = '';
 
       document.getElementById('mediaKindInput').value = item.media_kind || 'tilawah_audio';
+      syncAdminFormMode();
+
       document.getElementById('titleInput').value = item.title || '';
       document.getElementById('sourceInput').value = item.reciter_or_source || '';
       document.getElementById('publishedDateInput').value = item.published_date || new Date().toISOString().slice(0, 10);
-      document.getElementById('youtubeUrlInput').value = item.youtube_url || '';
+      if (item.media_kind === 'youtube_video') {
+        document.getElementById('youtubeUrlInput').value = item.youtube_url || '';
+      }
       document.getElementById('descriptionInput').value = item.description || '';
 
       document.getElementById('formHeading').textContent = 'Sunting Siaran Studio Media';
@@ -585,6 +686,7 @@
       pendingFiles = [];
       document.getElementById('studioMediaForm').reset();
       document.getElementById('publishedDateInput').valueAsDate = new Date();
+      syncAdminFormMode();
       document.getElementById('formHeading').textContent = 'Muat Naik & Siarkan Media Baharu';
       document.getElementById('editModeBanner').classList.add('hidden');
       document.getElementById('publishBtn').textContent = 'Siarkan ke Studio Media';
@@ -594,6 +696,27 @@
     }
 
     document.getElementById('cancelEditBtn').addEventListener('click', () => exitEditMode(true));
+
+    // =========================================================================
+    // BARISAN MAIN AUDIO TERASING (AUTO-NEXT & MEDIA SESSION)
+    // =========================================================================
+    function getAudioPlayableQueue() {
+      const queue = [];
+      const matchingItems = getFilteredItemsBySearch().filter((item) => {
+        if (activeKindFilter === 'tilawah_audio' && item.media_kind !== 'tilawah_audio') return false;
+        if (activeKindFilter === 'notebook_audio' && item.media_kind !== 'notebook_audio') return false;
+        if (activeKindFilter === 'youtube_video') return false;
+        return isAudioKindItem(item);
+      });
+
+      matchingItems.forEach((item) => {
+        const audioTracks = getAudioAttachmentsOnly(item);
+        audioTracks.forEach(({ rawIdx }) => {
+          queue.push({ itemId: item.id, attIndex: rawIdx });
+        });
+      });
+      return queue;
+    }
 
     function updateMediaSession(item, activeAtt) {
       if (!('mediaSession' in navigator)) return;
@@ -638,35 +761,24 @@
       document.getElementById('audioTrackStatus').textContent = 'Dijeda';
     });
 
-    spotlightAudio.addEventListener('timeupdate', () => {
-      if ('mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function' && Number.isFinite(spotlightAudio.duration) && spotlightAudio.duration > 0) {
-        try {
-          navigator.mediaSession.setPositionState({
-            duration: spotlightAudio.duration,
-            playbackRate: spotlightAudio.playbackRate || 1,
-            position: Math.min(spotlightAudio.currentTime || 0, spotlightAudio.duration)
-          });
-        } catch {}
-      }
-    });
-
     spotlightAudio.addEventListener('ended', () => {
-      if (!spotlightAudio.loop && autoNextEnabled) {
+      if (spotlightAudio.loop) return;
+      if (autoNextEnabled) {
         stepTrack(1);
       }
     });
 
     document.getElementById('loopToggleBtn').addEventListener('click', function() {
       spotlightAudio.loop = !spotlightAudio.loop;
-      this.textContent = spotlightAudio.loop ? 'Ulang Trek: Aktif' : 'Ulang Trek: Mati';
+      this.textContent = `Ulang Trek: ${spotlightAudio.loop ? 'Aktif' : 'Mati'}`;
       this.className = spotlightAudio.loop
-        ? 'px-3 py-1.5 rounded-lg bg-[#D7B46A]/20 border border-[#D7B46A] text-[#D7B46A] font-bold cursor-pointer'
+        ? 'px-3 py-1.5 rounded-lg bg-[#D7B46A]/20 border border-[#D7B46A] text-[#D7B46A] cursor-pointer'
         : 'px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-gray-300 hover:border-[#D7B46A] cursor-pointer';
     });
 
     document.getElementById('autoNextToggleBtn').addEventListener('click', function() {
       autoNextEnabled = !autoNextEnabled;
-      this.textContent = autoNextEnabled ? 'Auto-Teruskan: Aktif' : 'Auto-Teruskan: Mati';
+      this.textContent = `Auto-Teruskan Audio: ${autoNextEnabled ? 'Aktif' : 'Mati'}`;
       this.className = autoNextEnabled
         ? 'px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-[#39E58C]/50 text-[#39E58C] cursor-pointer'
         : 'px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-gray-400 cursor-pointer';
@@ -743,25 +855,7 @@
 
       const attType = activeAtt ? (activeAtt.type || detectClientMediaType(activeAtt.mime, activeAtt.filename)) : null;
 
-      if (hasYoutube && (attIndex === 0 && (!activeAtt || attType === 'document'))) {
-        spotlightAudio.pause();
-        spotlightVideo.pause();
-        audWrap.classList.add('hidden');
-        vidWrap.classList.add('hidden');
-        bgBadge.classList.add('hidden');
-        ytWrap.classList.remove('hidden');
-        spotlightYoutubeFrame.src = buildYoutubeEmbedSrc(item, true);
-      } else if (activeAtt && attType === 'video') {
-        spotlightAudio.pause();
-        spotlightYoutubeFrame.src = 'about:blank';
-        ytWrap.classList.add('hidden');
-        audWrap.classList.add('hidden');
-        bgBadge.classList.add('hidden');
-        vidWrap.classList.remove('hidden');
-        spotlightVideo.src = buildStreamUrl(activeAtt.key);
-        spotlightVideo.load();
-        spotlightVideo.play().catch(() => {});
-      } else if (activeAtt && attType === 'audio') {
+      if (activeAtt && attType === 'audio') {
         spotlightVideo.pause();
         spotlightYoutubeFrame.src = 'about:blank';
         ytWrap.classList.add('hidden');
@@ -777,6 +871,16 @@
         }
         updateMediaSession(item, activeAtt);
         spotlightAudio.play().catch(() => {});
+      } else if (activeAtt && attType === 'video') {
+        spotlightAudio.pause();
+        spotlightYoutubeFrame.src = 'about:blank';
+        ytWrap.classList.add('hidden');
+        audWrap.classList.add('hidden');
+        bgBadge.classList.add('hidden');
+        vidWrap.classList.remove('hidden');
+        spotlightVideo.src = buildStreamUrl(activeAtt.key);
+        spotlightVideo.load();
+        spotlightVideo.play().catch(() => {});
       } else if (hasYoutube) {
         spotlightAudio.pause();
         spotlightVideo.pause();
@@ -789,10 +893,14 @@
 
       const swWrap = document.getElementById('stageAttachmentSwitchers');
       const swList = document.getElementById('stageAttachmentList');
-      if (attachments.length > 0) {
-        swList.innerHTML = attachments.map((att, idx) => {
+      const relevantAttachments = isAudioKindItem(item)
+        ? getAudioAttachmentsOnly(item).map(x => x)
+        : attachments.map((att, rawIdx) => ({ att, rawIdx }));
+
+      if (relevantAttachments.length > 0) {
+        swList.innerHTML = relevantAttachments.map(({ att, rawIdx }) => {
           const t = att.type || detectClientMediaType(att.mime, att.filename);
-          const isCurrent = idx === attIndex;
+          const isCurrent = rawIdx === attIndex;
           const btnCls = isCurrent
             ? 'bg-[#39E58C]/20 border-[#39E58C] text-[#39E58C]'
             : 'bg-[#081210] border-[#1A3831] text-gray-200 hover:border-[#D7B46A]';
@@ -800,12 +908,12 @@
           if (t === 'audio' || t === 'video') {
             return `
               <div class="inline-flex items-center rounded-lg border overflow-hidden text-xs ${btnCls}">
-                <button type="button" onclick="playStudioItem('${item.id}', ${idx}, false)"
+                <button type="button" onclick="playStudioItem('${item.id}', ${rawIdx}, false)"
                   class="px-3 py-1.5 font-semibold cursor-pointer">
-                  ${t === 'audio' ? '🎧' : '🎬'} ${escapeHtml(att.filename)}
+                  ${escapeHtml(att.filename)}
                 </button>
                 <a href="${buildDownloadUrl(att)}" class="px-2.5 py-1.5 bg-[#0E1F1B] border-l border-[#1A3831] text-[#FF6A00] font-bold hover:opacity-85" title="Muat Turun Fail">
-                  ⬇
+                  &darr;
                 </a>
               </div>`;
           }
@@ -813,7 +921,7 @@
           return `
             <a href="${buildDownloadUrl(att)}"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1A3831] bg-[#081210] text-xs text-gray-200 hover:border-[#FF6A00]">
-              📄 ${escapeHtml(att.filename)} <span class="text-[#FF6A00] font-bold">⬇ Muat Turun</span>
+              ${escapeHtml(att.filename)} <span class="text-[#FF6A00] font-bold">&darr; Muat Turun</span>
             </a>`;
         }).join('');
         swWrap.classList.remove('hidden');
@@ -828,11 +936,14 @@
     }
 
     function stepTrack(delta) {
-      const pool = filteredItems.length ? filteredItems : allItems;
-      if (!pool.length) return;
-      const curIdx = pool.findIndex((x) => x.id === currentPlayingItemId);
-      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + pool.length) % pool.length;
-      playStudioItem(pool[nextIdx].id, 0, false);
+      const audioQueue = getAudioPlayableQueue();
+      if (!audioQueue.length) return;
+      const curIdx = audioQueue.findIndex(
+        (entry) => entry.itemId === currentPlayingItemId && entry.attIndex === currentAttachmentIndex
+      );
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + audioQueue.length) % audioQueue.length;
+      const target = audioQueue[nextIdx];
+      playStudioItem(target.itemId, target.attIndex, false);
     }
 
     function updateFilterTabUI() {
@@ -845,13 +956,10 @@
       });
     }
 
-    function renderFeed() {
-      const feed = document.getElementById('mediaFeed');
+    function getFilteredItemsBySearch() {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-      filteredItems = allItems.filter((item) => {
-        if (activeKindFilter !== 'all' && item.media_kind !== activeKindFilter) return false;
-        if (!query) return true;
+      if (!query) return allItems;
+      return allItems.filter((item) => {
         const hay = [
           item.title,
           item.reciter_or_source,
@@ -861,142 +969,244 @@
         ].join(' ').toLowerCase();
         return hay.includes(query);
       });
+    }
 
-      if (!filteredItems.length) {
-        feed.innerHTML = `
-          <div class="md:col-span-2 xr6-card p-8 text-center space-y-2">
-            <p class="text-sm font-semibold text-white">Tiada fail atau siaran ditemui bagi pilihan ini.</p>
-            <p class="text-xs text-gray-400">Cuba tukar penapis jenis di atas atau muat naik rakaman baharu melalui mod Admin.</p>
-          </div>`;
-        return;
+    function renderAudioGroupRows(items, emptyText) {
+      if (!items.length) {
+        return `<div class="p-4 rounded-xl bg-[#081210] border border-[#1A3831] text-xs text-gray-400 text-center">${escapeHtml(emptyText)}</div>`;
       }
 
-      feed.innerHTML = filteredItems.map((item) => {
+      return `<div class="space-y-2.5">${items.map((item) => {
         const meta = getKindMeta(item.media_kind);
         const isCurrent = item.id === currentPlayingItemId;
-        const attachments = Array.isArray(item.attachments) ? item.attachments : [];
-        const primaryAtt = attachments[0] || null;
+        const audioEntries = getAudioAttachmentsOnly(item);
+        const firstEntry = audioEntries[0] || null;
 
-        let thumbHtml = '';
-        if (item.youtube_id) {
-          thumbHtml = `
-            <div class="relative rounded-lg overflow-hidden border border-[#1A3831] bg-black aspect-video">
-              <img src="https://i.ytimg.com/vi/${encodeURIComponent(item.youtube_id)}/hqdefault.jpg" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" loading="lazy" />
-              ${item.youtube_playlist_id ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 border border-red-500/60 text-red-200 text-[10px] font-bold uppercase">Playlist</span>' : ''}
-              <button type="button" onclick="playStudioItem('${item.id}', 0, true)"
-                class="absolute inset-0 bg-black/35 hover:bg-black/20 flex items-center justify-center transition cursor-pointer">
-                <span class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold shadow-lg">&#9654; ${item.youtube_playlist_id ? 'Mainkan Playlist' : 'Mainkan Video'}</span>
-              </button>
-            </div>`;
-        } else if (item.youtube_playlist_id) {
-          thumbHtml = `
-            <div class="relative rounded-lg overflow-hidden border border-red-500/40 bg-gradient-to-br from-[#1B1012] via-[#0E1F1B] to-[#081210] aspect-video flex flex-col items-center justify-center gap-2 p-4 text-center">
-              <span class="px-2.5 py-0.5 rounded bg-red-600/20 border border-red-500/50 text-red-300 text-[10px] font-bold uppercase tracking-wider">YouTube Playlist</span>
-              <p class="text-xs sm:text-sm font-bold text-white line-clamp-2">${escapeHtml(item.title)}</p>
-              <button type="button" onclick="playStudioItem('${item.id}', 0, true)"
-                class="px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold shadow-lg hover:opacity-90 cursor-pointer">
-                &#9654; Mainkan Playlist
-              </button>
-            </div>`;
-        }
+        const adminBtns = isAuthorizedAdmin ? `
+          <button type="button" onclick="startEditStudioItem('${item.id}')"
+            class="px-2.5 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#37DDF4]/50 text-[#37DDF4] text-[11px] font-semibold hover:bg-[#132924] cursor-pointer">
+            Edit
+          </button>
+          <button type="button" onclick="deleteStudioItem('${item.id}')"
+            class="px-2.5 py-1.5 rounded-lg bg-red-950/80 border border-red-500/45 text-red-200 text-[11px] font-semibold hover:bg-red-900 cursor-pointer">
+            Padam
+          </button>` : '';
 
-        const fileChipsHtml = attachments.length
-          ? `<div class="space-y-1.5 pt-1">
-               ${attachments.map((att, idx) => `
-                 <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#081210] border border-[#1A3831] text-[11px]">
-                   <span class="text-gray-200 truncate">${att.type === 'audio' ? '🎧' : att.type === 'video' ? '🎬' : '📄'} ${escapeHtml(att.filename)}</span>
-                   <div class="flex items-center gap-1.5 shrink-0">
-                     ${(att.type === 'audio' || att.type === 'video') ? `
-                       <button type="button" onclick="playStudioItem('${item.id}', ${idx}, true)"
-                         class="px-2 py-0.5 rounded bg-[#39E58C]/20 text-[#39E58C] font-bold hover:bg-[#39E58C]/30 cursor-pointer">
-                         Main
-                       </button>` : ''}
-                     <a href="${buildDownloadUrl(att)}"
-                       class="px-2 py-0.5 rounded bg-[#FF6A00] text-[#081210] font-bold hover:opacity-90">
-                       ⬇ Muat Turun
-                     </a>
-                   </div>
-                 </div>
-               `).join('')}
+        const trackRowsHtml = audioEntries.length > 0
+          ? `<div class="space-y-1.5 pt-2 border-t border-[#1A3831]/80">
+               ${audioEntries.map(({ att, rawIdx }) => {
+                 const isTrackPlaying = isCurrent && currentAttachmentIndex === rawIdx;
+                 return `
+                   <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${
+                     isTrackPlaying
+                       ? 'bg-emerald-950/50 border-[#39E58C]/60 text-white'
+                       : 'bg-[#081210] border-[#1A3831] text-gray-200'
+                   }">
+                     <span class="truncate font-medium min-w-0 flex-1">${escapeHtml(att.filename)}</span>
+                     <div class="flex items-center gap-2 shrink-0">
+                       <button type="button" onclick="playStudioItem('${item.id}', ${rawIdx}, true)"
+                         class="px-3 py-1 rounded bg-[#39E58C] text-[#081210] font-bold text-[11px] hover:opacity-90 cursor-pointer">
+                         ${isTrackPlaying ? 'Sedang Dimainkan' : 'Main Audio'}
+                       </button>
+                       <a href="${buildDownloadUrl(att)}"
+                         class="px-3 py-1 rounded bg-[#0E1F1B] border border-[#FF6A00]/60 text-[#FF6A00] font-bold text-[11px] hover:bg-[#FF6A00] hover:text-[#081210] transition">
+                         &darr; Muat Turun
+                       </a>
+                     </div>
+                   </div>`;
+               }).join('')}
              </div>`
-          : '';
-
-        const adminActionsHtml = isAuthorizedAdmin
-          ? `<div class="flex items-center gap-1.5">
-               <button type="button" onclick="startEditStudioItem('${item.id}')"
-                 class="px-2.5 py-1 rounded-lg bg-[#0E1F1B] border border-[#37DDF4]/50 text-[#37DDF4] text-[11px] font-semibold hover:bg-[#132924] cursor-pointer">
-                 Edit
-               </button>
-               <button type="button" onclick="deleteStudioItem('${item.id}')"
-                 class="px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/45 text-red-200 text-[11px] font-semibold hover:bg-red-900 cursor-pointer">
-                 Padam
-               </button>
-             </div>`
-          : '';
-
-        const mainPlayLabel = item.media_kind === 'youtube_video'
-          ? (item.youtube_playlist_id ? '▶ Mainkan Playlist' : '▶ Mainkan Video')
-          : '🎧 Mainkan Audio';
+          : `<p class="text-[11px] text-amber-300 italic pt-1">Tiada fail audio dilampirkan dalam rekod ini.</p>`;
 
         return `
-          <article class="xr6-card p-5 space-y-3.5 flex flex-col justify-between transition ${isCurrent ? 'border-[#39E58C] ring-1 ring-[#39E58C]/40 bg-[#0D231E]' : ''}">
-            <div class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full border font-bold ${meta.cls}">${meta.label}</span>
-                  ${item.youtube_playlist_id ? '<span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-500/40 text-red-200 font-bold">Playlist</span>' : ''}
+          <article class="xr6-card p-4 sm:p-5 space-y-3 transition border ${isCurrent ? 'border-[#39E58C] bg-[#0D231E]' : 'border-[#1A3831] hover:border-[#D7B46A]/45'}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-full border font-bold ${meta.cls}">${meta.label}</span>
                   <span class="text-gray-400 font-mono">${escapeHtml(item.published_date || '')}</span>
-                  ${isCurrent ? '<span class="px-2 py-0.5 rounded bg-[#39E58C]/20 text-[#39E58C] font-bold">Sedang Dipilih</span>' : ''}
+                  <span class="px-2 py-0.5 rounded bg-[#081210] border border-[#D7B46A]/40 text-[#D7B46A] font-mono">${audioEntries.length} Fail Audio</span>
                 </div>
-                ${adminActionsHtml}
+                <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(item.title)}</h4>
+                <p class="text-xs text-[#D7B46A]">${escapeHtml(item.reciter_or_source || meta.defaultSource)}</p>
+                ${item.description ? `<p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(item.description)}</p>` : ''}
               </div>
 
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${firstEntry ? `
+                  <button type="button" onclick="playStudioItem('${item.id}', ${firstEntry.rawIdx}, true)"
+                    class="px-3.5 py-1.5 rounded-lg bg-[#39E58C] text-[#081210] font-bold text-xs hover:opacity-90 cursor-pointer">
+                    Mainkan
+                  </button>` : ''}
+                ${adminBtns}
+              </div>
+            </div>
+            ${trackRowsHtml}
+          </article>`;
+      }).join('')}</div>`;
+    }
+
+    function renderYoutubeGroupRows(items) {
+      if (!items.length) {
+        return `
+          <div class="xr6-card p-7 text-center space-y-2">
+            <p class="text-sm font-semibold text-white">Tiada video atau playlist YouTube ditemui buat masa ini.</p>
+            <p class="text-xs text-gray-400">Admin boleh berkongsi pautan Video atau Playlist YouTube melalui panel di atas.</p>
+          </div>`;
+      }
+
+      return items.map((item) => {
+        const isCurrent = item.id === currentPlayingItemId;
+        const attachments = Array.isArray(item.attachments) ? item.attachments : [];
+        const videoFile = attachments.find((a) => (a.type || detectClientMediaType(a.mime, a.filename)) === 'video') || null;
+        const videoFileIdx = videoFile ? attachments.indexOf(videoFile) : 0;
+
+        const adminBtns = isAuthorizedAdmin ? `
+          <button type="button" onclick="startEditStudioItem('${item.id}')"
+            class="px-2.5 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#37DDF4]/50 text-[#37DDF4] text-[11px] font-semibold hover:bg-[#132924] cursor-pointer">
+            Edit
+          </button>
+          <button type="button" onclick="deleteStudioItem('${item.id}')"
+            class="px-2.5 py-1.5 rounded-lg bg-red-950/80 border border-red-500/45 text-red-200 text-[11px] font-semibold hover:bg-red-900 cursor-pointer">
+            Padam
+          </button>` : '';
+
+        const thumbHtml = item.youtube_id
+          ? `<div class="relative w-full sm:w-48 aspect-video rounded-lg overflow-hidden border border-[#1A3831] bg-black shrink-0">
+               <img src="https://i.ytimg.com/vi/${encodeURIComponent(item.youtube_id)}/hqdefault.jpg" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" loading="lazy" />
+               ${item.youtube_playlist_id ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/85 border border-red-500/60 text-red-200 text-[10px] font-bold uppercase">Playlist</span>' : ''}
+             </div>`
+          : (item.youtube_playlist_id
+              ? `<div class="w-full sm:w-48 aspect-video rounded-lg border border-red-500/40 bg-gradient-to-br from-[#1B1012] via-[#0E1F1B] to-[#081210] flex flex-col items-center justify-center p-3 text-center shrink-0">
+                   <span class="px-2 py-0.5 rounded bg-red-600/20 border border-red-500/50 text-red-300 text-[10px] font-bold uppercase">Playlist YouTube</span>
+                   <span class="text-[11px] text-gray-300 mt-1">Senarai Main Video</span>
+                 </div>`
+              : `<div class="w-full sm:w-48 aspect-video rounded-lg border border-[#1A3831] bg-[#081210] flex items-center justify-center text-xs text-sky-300 font-bold shrink-0">Video R2</div>`);
+
+        return `
+          <article class="xr6-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition border ${isCurrent ? 'border-red-400 bg-[#141214]' : 'border-[#1A3831] hover:border-red-500/45'}">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
               ${thumbHtml}
-
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(item.title)}</h3>
-                <p class="text-xs text-[#D7B46A] mt-0.5">${escapeHtml(item.reciter_or_source || meta.defaultSource)}</p>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded-full border font-bold bg-red-950/80 text-red-300 border-red-500/45">
+                    ${item.youtube_playlist_id ? 'Playlist YouTube' : 'Video YouTube'}
+                  </span>
+                  <span class="text-gray-400 font-mono">${escapeHtml(item.published_date || '')}</span>
+                  ${isCurrent ? '<span class="px-2 py-0.5 rounded bg-red-500/20 text-red-200 font-bold">Sedang Dipaparkan</span>' : ''}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(item.title)}</h3>
+                <p class="text-xs text-[#D7B46A]">${escapeHtml(item.reciter_or_source || 'Perkongsian YouTube XR6')}</p>
+                ${item.description ? `<p class="text-xs text-gray-300 line-clamp-2">${escapeHtml(item.description)}</p>` : ''}
               </div>
-
-              ${item.description ? `<p class="text-xs text-gray-300 leading-relaxed line-clamp-3">${escapeHtml(item.description)}</p>` : ''}
-
-              ${fileChipsHtml}
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1A3831]">
-              <button type="button" onclick="playStudioItem('${item.id}', 0, true)"
-                class="px-3.5 py-2 rounded-lg bg-[#39E58C] text-[#081210] font-bold text-xs hover:opacity-90 transition cursor-pointer">
-                ${mainPlayLabel}
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="playStudioItem('${item.id}', ${videoFile ? videoFileIdx : 0}, true)"
+                class="px-3.5 py-2 rounded-lg bg-red-600 text-white font-bold text-xs hover:opacity-90 transition cursor-pointer">
+                &#9654; ${item.youtube_playlist_id ? 'Mainkan Playlist' : 'Mainkan Video'}
               </button>
-              ${primaryAtt ? `
-                <a href="${buildDownloadUrl(primaryAtt)}"
-                  class="px-3.5 py-2 rounded-lg bg-[#081210] border border-[#FF6A00]/60 text-[#FF6A00] font-bold text-xs hover:bg-[#FF6A00] hover:text-[#081210] transition">
-                  ⬇ Muat Turun
-                </a>` : ''}
               ${item.youtube_url ? `
                 <a href="${escapeHtml(item.youtube_url)}" target="_blank" rel="noopener"
                   class="px-3 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-gray-200 text-xs hover:border-red-400 transition">
                   YouTube &nearr;
                 </a>` : ''}
+              ${videoFile ? `
+                <a href="${buildDownloadUrl(videoFile)}"
+                  class="px-3 py-2 rounded-lg bg-[#081210] border border-[#FF6A00]/60 text-[#FF6A00] font-bold text-xs hover:bg-[#FF6A00] hover:text-[#081210] transition">
+                  &darr; Muat Turun
+                </a>` : ''}
+              ${adminBtns}
             </div>
           </article>`;
       }).join('');
     }
 
+    function renderFeed() {
+      const searchMatched = getFilteredItemsBySearch();
+
+      const audioSection = document.getElementById('audioGroupSection');
+      const audioContainer = document.getElementById('audioGroupContainer');
+      const youtubeSection = document.getElementById('youtubeGroupSection');
+      const youtubeContainer = document.getElementById('youtubeGroupContainer');
+
+      const showAudioSection = activeKindFilter !== 'youtube_video';
+      const showYoutubeSection = activeKindFilter === 'all' || activeKindFilter === 'youtube_video';
+
+      const tilawahItems = searchMatched.filter((i) => i.media_kind === 'tilawah_audio');
+      const notebookItems = searchMatched.filter((i) => i.media_kind === 'notebook_audio');
+
+      if (!showAudioSection) {
+        audioSection.classList.add('hidden');
+      } else {
+        audioSection.classList.remove('hidden');
+        const visibleTilawah = activeKindFilter === 'notebook_audio' ? [] : tilawahItems;
+        const visibleNotebook = activeKindFilter === 'tilawah_audio' ? [] : notebookItems;
+        const totalAudioItems = visibleTilawah.length + visibleNotebook.length;
+        document.getElementById('audioGroupBadge').textContent = `${totalAudioItems} Siaran Audio`;
+
+        if (totalAudioItems === 0) {
+          audioContainer.innerHTML = `
+            <div class="xr6-card p-7 text-center space-y-2">
+              <p class="text-sm font-semibold text-white">Tiada fail audio ditemui dalam kumpulan ini.</p>
+              <p class="text-xs text-gray-400">Cuba padam kata carian atau muat naik fail audio baharu melalui panel pentadbir.</p>
+            </div>`;
+        } else {
+          const blocks = [];
+          if (activeKindFilter !== 'notebook_audio') {
+            blocks.push(`
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 px-1">
+                  <h3 class="text-sm font-bold text-[#D7B46A] uppercase tracking-wider">Sub-Kumpulan A &bull; Tilawah Al-Quran (Studio Audio)</h3>
+                  <span class="text-[11px] font-mono text-gray-400">${visibleTilawah.length} rekod</span>
+                </div>
+                ${renderAudioGroupRows(visibleTilawah, 'Tiada rakaman Tilawah Studio ditemui.')}
+              </div>`);
+          }
+          if (activeKindFilter !== 'tilawah_audio') {
+            blocks.push(`
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 px-1">
+                  <h3 class="text-sm font-bold text-[#37DDF4] uppercase tracking-wider">Sub-Kumpulan B &bull; Audio Overview (Google NotebookLM)</h3>
+                  <span class="text-[11px] font-mono text-gray-400">${visibleNotebook.length} rekod</span>
+                </div>
+                ${renderAudioGroupRows(visibleNotebook, 'Tiada siaran Audio Overview NotebookLM ditemui.')}
+              </div>`);
+          }
+          audioContainer.innerHTML = blocks.join('');
+        }
+      }
+
+      const youtubeItems = searchMatched.filter((i) => isYoutubeKindItem(i) && !isAudioKindItem(i));
+      if (!showYoutubeSection) {
+        youtubeSection.classList.add('hidden');
+      } else {
+        youtubeSection.classList.remove('hidden');
+        document.getElementById('youtubeGroupBadge').textContent = `${youtubeItems.length} Video / Playlist`;
+        youtubeContainer.innerHTML = renderYoutubeGroupRows(youtubeItems);
+      }
+    }
+
     function updateCounts() {
+      const tilawahCount = allItems.filter((i) => i.media_kind === 'tilawah_audio').length;
+      const notebookCount = allItems.filter((i) => i.media_kind === 'notebook_audio').length;
+      const youtubeCount = allItems.filter((i) => isYoutubeKindItem(i) && !isAudioKindItem(i)).length;
       document.getElementById('countAll').textContent = allItems.length;
-      document.getElementById('countTilawah').textContent = allItems.filter((i) => i.media_kind === 'tilawah_audio').length;
-      document.getElementById('countYoutube').textContent = allItems.filter((i) => i.media_kind === 'youtube_video').length;
-      document.getElementById('countNotebook').textContent = allItems.filter((i) => i.media_kind === 'notebook_audio').length;
+      document.getElementById('countAudioOnly').textContent = tilawahCount + notebookCount;
+      document.getElementById('countTilawah').textContent = tilawahCount;
+      document.getElementById('countNotebook').textContent = notebookCount;
+      document.getElementById('countYoutube').textContent = youtubeCount;
     }
 
     async function loadStudioMedia() {
-      const feed = document.getElementById('mediaFeed');
+      const audioContainer = document.getElementById('audioGroupContainer');
+      const youtubeContainer = document.getElementById('youtubeGroupContainer');
       try {
         const res = await fetch('/api/studio-media');
         const data = await res.json();
         if (!res.ok || !data.ok) {
-          feed.innerHTML = '<div class="md:col-span-2 xr6-card p-6 text-center text-xs text-red-300">Gagal memuatkan senarai studio media.</div>';
+          audioContainer.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Gagal memuatkan senarai fail audio.</div>';
+          youtubeContainer.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Gagal memuatkan senarai YouTube.</div>';
           return;
         }
         allItems = Array.isArray(data.items) ? data.items : [];
@@ -1011,7 +1221,8 @@
           document.getElementById('stageSource').textContent = first.reciter_or_source || meta.defaultSource;
         }
       } catch {
-        feed.innerHTML = '<div class="md:col-span-2 xr6-card p-6 text-center text-xs text-red-300">Ralat sambungan semasa memuatkan senarai fail.</div>';
+        audioContainer.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Ralat sambungan semasa memuatkan senarai fail audio.</div>';
+        youtubeContainer.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Ralat sambungan semasa memuatkan senarai YouTube.</div>';
       }
     }
 
@@ -1061,6 +1272,7 @@
           const authLink = document.getElementById('authLink');
           authLink.textContent = 'Panel Admin';
           authLink.href = '/admin';
+          syncAdminFormMode();
           await checkStorageStatus();
         }
       } catch {}
@@ -1073,7 +1285,7 @@
         xhr.withCredentials = true;
         xhr.timeout = 180000;
         xhr.setRequestHeader('Content-Type', 'application/octet-stream');
-        xhr.setRequestHeader('X-Media-Name', encodeURIComponent(fileName || 'lampiran'));
+        xhr.setRequestHeader('X-Media-Name', encodeURIComponent(fileName || 'audio'));
         xhr.setRequestHeader('X-Media-Mime', fileMime || 'application/octet-stream');
 
         xhr.upload.onprogress = function(ev) {
@@ -1096,7 +1308,7 @@
         };
 
         xhr.onerror = function() {
-          reject(new Error('Sambungan terputus semasa menghantar fail ke R2. Pastikan fail disimpan di storan telefon (bukan fail maya Google Drive).'));
+          reject(new Error('Sambungan terputus semasa menghantar fail ke R2. Pastikan fail disimpan di storan peranti (bukan fail maya Google Drive).'));
         };
 
         xhr.ontimeout = function() {
@@ -1112,7 +1324,8 @@
       const btn = document.getElementById('publishBtn');
       const title = document.getElementById('titleInput').value.trim();
       const mediaKind = document.getElementById('mediaKindInput').value;
-      const youtubeUrl = document.getElementById('youtubeUrlInput').value.trim();
+      const isAudioMode = mediaKind === 'tilawah_audio' || mediaKind === 'notebook_audio';
+      const youtubeUrl = isAudioMode ? '' : document.getElementById('youtubeUrlInput').value.trim();
       const isEditing = Boolean(editingItemId);
 
       if (!title) {
@@ -1131,8 +1344,8 @@
         return;
       }
 
-      if ((mediaKind === 'tilawah_audio' || mediaKind === 'notebook_audio') && totalFilesCount === 0 && !youtubeUrl) {
-        showUploadStatus('Sila sertakan sekurang-kurangnya satu fail audio atau pautan YouTube.', true);
+      if (isAudioMode && totalFilesCount === 0) {
+        showUploadStatus('Mod Audio Sahaja memerlukan sekurang-kurangnya satu fail audio dimuat naik.', true);
         return;
       }
 
@@ -1266,6 +1479,7 @@
     }
 
     (async function init() {
+      syncAdminFormMode();
       await checkAdminAccess();
       await loadStudioMedia();
     })();
