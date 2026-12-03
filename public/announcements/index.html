@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pengumuman &amp; Aktiviti – XR6 Labs HQ™</title>
+  <title>Aktiviti, Hebahan &amp; Sudut Perkongsian Ilmu – XR6 Labs HQ™</title>
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -20,6 +20,7 @@
       <nav class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
         <a href="/" class="text-gray-300 hover:text-[#39E58C]">Utama</a>
         <a href="/library" class="text-gray-300 hover:text-[#39E58C]">Library</a>
+        <a href="/tilawah" class="text-gray-300 hover:text-[#39E58C]">Tilawah &amp; Media</a>
         <a href="/announcements" class="text-[#39E58C] font-bold">Aktiviti &amp; Hebahan</a>
         <a href="/contact" class="text-gray-300 hover:text-[#39E58C]">Contact</a>
         <a href="/login" id="authLink" class="px-3 py-1.5 rounded-lg bg-[#39E58C] text-[#081210] font-semibold">Log masuk</a>
@@ -28,101 +29,411 @@
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
-    <!-- Tajuk Halaman -->
-    <section class="xr6-card p-6 sm:p-8 space-y-2 border-l-4 border-l-[#D7B46A]">
-      <p class="text-xs font-bold uppercase tracking-widest text-[#D7B46A]">Buletin Rasmi &amp; Arkib Multimedia</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-white">Pengumuman &amp; Aktiviti XR6 Labs HQ™</h1>
-      <p class="text-xs sm:text-sm text-gray-300">
-        Hebahan program penyelidikan, bengkel akademik, poster visual, dokumen taklimat serta siaran <strong>Audio Overview (Notebook)</strong>.
-      </p>
+    <!-- Tajuk Halaman + Pintasan Seksyen -->
+    <section class="xr6-card p-6 sm:p-8 space-y-4 border-l-4 border-l-[#D7B46A]">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#D7B46A]">Buletin Rasmi, Arkib Aktiviti &amp; Sudut Ilmu XR6</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white">Aktiviti, Hebahan &amp; Perkongsian Sumber Ilmu</h1>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          Senarai ringkas hebahan rasmi XR6 Labs HQ™ serta ruang khas <strong>Sudut Perkongsian Ilmu</strong> untuk poster kajian, slide deck pembentangan, dan dokumen laporan penyelidikan mengikut kumpulan topik.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        <a href="#aktiviti-hebahan"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0E1F1B] border border-[#39E58C]/50 text-xs font-semibold text-[#39E58C] hover:bg-[#132924] transition">
+          <span>Aktiviti &amp; Hebahan</span>
+          <span id="annQuickCount" class="px-1.5 py-0.5 rounded bg-[#081210] text-[11px] font-mono text-gray-200">0</span>
+        </a>
+        <a href="#sudut-ilmu"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0E1F1B] border border-[#D7B46A]/50 text-xs font-semibold text-[#D7B46A] hover:bg-[#132924] transition">
+          <span>Sudut Perkongsian Ilmu &amp; Poster Kajian</span>
+          <span id="krQuickCount" class="px-1.5 py-0.5 rounded bg-[#081210] text-[11px] font-mono text-gray-200">0</span>
+        </a>
+      </div>
     </section>
 
-    <!-- PANEL KAWALAN KHAS SUPER ADMIN & SECOND ADMIN (Tersembunyi kepada pelawat biasa) -->
-    <section id="adminUploadPanel" class="hidden xr6-card p-6 sm:p-8 border border-[#39E58C]/60 bg-[#0B1C18] space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3831] pb-3">
+    <!-- ===================================================================== -->
+    <!-- BAHAGIAN 1: AKTIVITI & HEBAHAN                                        -->
+    <!-- ===================================================================== -->
+    <section id="aktiviti-hebahan" class="space-y-5 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span class="px-2.5 py-0.5 rounded bg-[#39E58C]/20 text-[#39E58C] text-[11px] font-bold uppercase">Mod Pentadbir Sahaja</span>
-          <h2 class="text-lg font-bold text-white mt-1">Siarkan Pengumuman / Aktiviti Baharu</h2>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#39E58C]">Seksyen 01 &bull; Buletin Semasa</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Senarai Aktiviti &amp; Hebahan</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Paparan baris senarai ringkas. Klik <strong class="text-gray-200">Paparkan</strong> untuk membuka butiran penuh satu aktiviti pada satu masa.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span id="storageBadge" class="px-2.5 py-1 rounded bg-[#081210] border border-[#1A3831] text-gray-300 font-mono">Menyemak storan...</span>
-          <span id="adminRoleBadge" class="text-[#D7B46A] font-mono"></span>
+        <div id="adminAnnBadgeRow" class="hidden">
+          <span id="adminRoleBadge" class="text-xs text-[#D7B46A] font-mono"></span>
         </div>
       </div>
 
-      <form id="announcementForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-gray-300 mb-1">Tajuk Aktiviti / Hebahan *</label>
-            <input type="text" name="title" id="titleInput" required placeholder="Contoh: Bengkel Eco-Compute &amp; Ringkasan Audio Penyelidikan"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]" />
-          </div>
+      <!-- PANEL PENTADBIR AKTIVITI (CREATE + EDIT) -->
+      <section id="adminUploadPanel" class="hidden xr6-card p-6 sm:p-7 border border-[#39E58C]/60 bg-[#0B1C18] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3831] pb-3">
           <div>
-            <label class="block text-xs text-gray-300 mb-1">Kategori &amp; Tarikh</label>
-            <div class="flex gap-2">
-              <select name="category" id="categoryInput" class="w-1/2 px-2.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]">
-                <option value="Aktiviti">Aktiviti</option>
-                <option value="Pengumuman">Pengumuman</option>
-                <option value="Audio Overview">Audio Overview</option>
-                <option value="Program SASSI">Program SASSI</option>
-              </select>
-              <input type="date" name="activity_date" id="activityDateInput"
-                class="w-1/2 px-2.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]" />
+            <span id="annFormModeBadge" class="px-2.5 py-0.5 rounded bg-[#39E58C]/20 text-[#39E58C] text-[11px] font-bold uppercase">Mod Pentadbir Sahaja</span>
+            <h3 id="annFormHeading" class="text-lg font-bold text-white mt-1">Siarkan Pengumuman / Aktiviti Baharu</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="storageBadge" class="px-2.5 py-1 rounded bg-[#081210] border border-[#1A3831] text-gray-300 font-mono">Menyemak storan...</span>
+            <button type="button" id="cancelEditAnnBtn"
+              class="hidden px-3 py-1 rounded-lg bg-amber-950/70 border border-[#D7B46A]/60 text-[#D7B46A] font-semibold hover:bg-amber-900/70 cursor-pointer">
+              Batal Suntingan
+            </button>
+          </div>
+        </div>
+
+        <form id="announcementForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-gray-300 mb-1">Tajuk Aktiviti / Hebahan *</label>
+              <input type="text" name="title" id="titleInput" required placeholder="Contoh: Bengkel Eco-Compute &amp; Ringkasan Audio Penyelidikan"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Kategori &amp; Tarikh</label>
+              <div class="flex gap-2">
+                <select name="category" id="categoryInput" class="w-1/2 px-2.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]">
+                  <option value="Aktiviti">Aktiviti</option>
+                  <option value="Pengumuman">Pengumuman</option>
+                  <option value="Audio Overview">Audio Overview</option>
+                  <option value="Program SASSI">Program SASSI</option>
+                </select>
+                <input type="date" name="activity_date" id="activityDateInput"
+                  class="w-1/2 px-2.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]" />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div>
-          <label class="block text-xs text-gray-300 mb-1">Keterangan / Ringkasan Aktiviti</label>
-          <textarea name="description" id="descriptionInput" rows="3" placeholder="Masukkan butiran program, pautan penyertaan atau sinopsis audio..."
-            class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]"></textarea>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#081210] border border-dashed border-[#D7B46A]/60 space-y-3">
           <div>
-            <label class="block text-xs font-bold text-[#D7B46A]">
-              Muat Naik Multi-Fail: Audio Overview, Dokumen PDF &amp; Visual (Pilihan)
-            </label>
-            <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
-              Menyokong sehingga <strong>10 fail serentak</strong> (maksimum <strong>50 MB setiap fail</strong>): Audio (MP3, WAV, M4A), Visual (JPG, PNG, WEBP, MP4), dan Dokumen (PDF, DOCX, PPTX, ZIP). Anda boleh memilih banyak fail sekali gus atau menambah fail daripada folder berbeza satu demi satu (contoh: Audio + PDF bersama). Tip Android: Jika fail daripada Google Drive gagal dibaca pelayar, simpan fail ke folder <em>Downloads</em> peranti dahulu.
-            </p>
+            <label class="block text-xs text-gray-300 mb-1">Keterangan / Ringkasan Aktiviti</label>
+            <textarea name="description" id="descriptionInput" rows="3" placeholder="Masukkan butiran program, pautan penyertaan atau sinopsis..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#39E58C]"></textarea>
           </div>
 
-          <input type="file" id="mediaFileInput" name="media_file" multiple accept="audio/*,image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.md,.zip"
-            class="block w-full text-xs text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FF6A00] file:text-[#081210] hover:file:opacity-90 cursor-pointer pt-1" />
-
-          <div id="queuedFilesWrap" class="hidden space-y-2 pt-2 border-t border-[#1A3831]">
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span id="queuedFilesSummary" class="text-[#39E58C] font-mono"></span>
-              <button type="button" id="clearFilesBtn" class="text-red-300 hover:text-red-200 underline cursor-pointer">
-                Kosongkan Semua
-              </button>
+          <!-- Lampiran sedia ada (Semasa Mod Edit) -->
+          <div id="existingAnnFilesWrap" class="hidden p-4 rounded-xl bg-[#081210] border border-[#39E58C]/40 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#39E58C]">Lampiran Sedia Ada (Klik Gugurkan jika mahu buang)</span>
+              <span id="existingAnnFilesCount" class="text-[11px] font-mono text-gray-400"></span>
             </div>
-            <div id="queuedFilesList" class="space-y-1.5"></div>
+            <div id="existingAnnFilesList" class="space-y-1.5"></div>
           </div>
-        </div>
 
-        <div id="uploadStatusBox" class="hidden rounded-lg p-3 text-xs leading-relaxed"></div>
+          <div class="p-4 rounded-xl bg-[#081210] border border-dashed border-[#D7B46A]/60 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-[#D7B46A]">
+                Muat Naik Multi-Fail: Dokumen PDF, Visual, Audio &amp; Video (Pilihan)
+              </label>
+              <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
+                Menyokong sehingga <strong>10 fail jumlah keseluruhan</strong> (maksimum <strong>50 MB setiap fail</strong>): Visual (JPG, PNG, WEBP, MP4), Dokumen (PDF, DOCX, PPTX, ZIP) dan Audio. Tip Android: Jika fail daripada Google Drive gagal dibaca terus oleh pelayar, simpan fail ke folder <em>Downloads</em> peranti dahulu.
+              </p>
+            </div>
 
-        <div class="flex items-center justify-end gap-4 pt-1">
-          <button type="submit" id="publishBtn"
-            class="px-5 py-2.5 rounded-lg bg-[#39E58C] text-[#081210] font-bold text-xs sm:text-sm hover:opacity-95 transition cursor-pointer disabled:opacity-60">
-            Siarkan Sekarang
-          </button>
-        </div>
-      </form>
+            <input type="file" id="mediaFileInput" name="media_file" multiple accept="audio/*,image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.md,.zip"
+              class="block w-full text-xs text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FF6A00] file:text-[#081210] hover:file:opacity-90 cursor-pointer pt-1" />
+
+            <div id="queuedFilesWrap" class="hidden space-y-2 pt-2 border-t border-[#1A3831]">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span id="queuedFilesSummary" class="text-[#39E58C] font-mono"></span>
+                <button type="button" id="clearFilesBtn" class="text-red-300 hover:text-red-200 underline cursor-pointer">
+                  Kosongkan Fail Baharu
+                </button>
+              </div>
+              <div id="queuedFilesList" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <div id="uploadStatusBox" class="hidden rounded-lg p-3 text-xs leading-relaxed"></div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+            <button type="button" id="cancelEditAnnBtnFooter"
+              class="hidden px-4 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-gray-300 font-semibold text-xs hover:border-[#D7B46A] cursor-pointer">
+              Batal
+            </button>
+            <button type="submit" id="publishBtn"
+              class="px-5 py-2.5 rounded-lg bg-[#39E58C] text-[#081210] font-bold text-xs sm:text-sm hover:opacity-95 transition cursor-pointer disabled:opacity-60">
+              Siarkan Sekarang
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PENAPIS KATEGORI AKTIVITI -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="annCategoryFilters" class="flex flex-wrap items-center gap-2 text-xs"></div>
+        <input type="search" id="annSearchInput" placeholder="Cari tajuk aktiviti..."
+          class="w-full sm:w-64 px-3.5 py-2 rounded-lg bg-[#0B1C18] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#39E58C]" />
+      </div>
+
+      <!-- SENARAI BARISAN AKTIVITI & HEBAHAN (MINIMIZE BY DEFAULT, SINGLE-OPEN ACCORDION) -->
+      <div id="announcementsFeed" class="space-y-3">
+        <div class="xr6-card p-6 text-center text-xs text-gray-400">Memuatkan senarai aktiviti &amp; hebahan...</div>
+      </div>
     </section>
 
-    <!-- SENARAI PENGUMUMAN & AKTIVITI SEMASA -->
-    <div id="announcementsFeed" class="space-y-5">
-      <div class="xr6-card p-8 text-center text-xs text-gray-400">Memuatkan pengumuman &amp; aktiviti terkini...</div>
-    </div>
+    <!-- GARIS PEMISAH -->
+    <div class="border-t border-[#1A3831] pt-4"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BAHAGIAN 2: SUDUT PERKONGSIAN ILMU & POSTER KAJIAN XR6                -->
+    <!-- ===================================================================== -->
+    <section id="sudut-ilmu" class="space-y-5 scroll-mt-24">
+      <div class="xr6-card p-6 sm:p-7 border-l-4 border-l-[#39E58C] bg-[#0B1C18]/90 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#39E58C]">Seksyen 02 &bull; Sudut Perkongsian Ilmu XR6</p>
+          <span class="px-2.5 py-0.5 rounded bg-[#081210] border border-[#D7B46A]/40 text-[#D7B46A] text-[11px] font-mono">
+            Poster &bull; Slide Deck &bull; Report Kajian
+          </span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Ruang Perkongsian Sumber Maklumat &amp; Poster Kajian</h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          Koleksi poster perkongsian ilmu, slide deck pembentangan, infografik dan dokumen laporan kajian XR6 Labs HQ™ atau rujukan berkaitan. Pilih kumpulan topik untuk menapis bahan bacaan dan paparan penuh.
+        </p>
+      </div>
+
+      <!-- PANEL PENTADBIR SUDUT ILMU (CREATE + EDIT) -->
+      <section id="adminResourcePanel" class="hidden xr6-card p-6 sm:p-7 border border-[#D7B46A]/60 bg-[#0B1C18] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3831] pb-3">
+          <div>
+            <span id="krFormModeBadge" class="px-2.5 py-0.5 rounded bg-[#D7B46A]/20 text-[#D7B46A] text-[11px] font-bold uppercase">Mod Pentadbir &bull; Sudut Ilmu</span>
+            <h3 id="krFormHeading" class="text-lg font-bold text-white mt-1">Siarkan Poster Kajian, Slide Deck atau Dokumen Report</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="krStorageBadge" class="px-2.5 py-1 rounded bg-[#081210] border border-[#1A3831] text-gray-300 font-mono">Menyemak jadual...</span>
+            <button type="button" id="cancelEditKrBtn"
+              class="hidden px-3 py-1 rounded-lg bg-amber-950/70 border border-[#D7B46A]/60 text-[#D7B46A] font-semibold hover:bg-amber-900/70 cursor-pointer">
+              Batal Suntingan
+            </button>
+          </div>
+        </div>
+
+        <form id="knowledgeResourceForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-gray-300 mb-1">Tajuk Poster / Slide Deck / Report Kajian *</label>
+              <input type="text" id="krTitleInput" required placeholder="Contoh: Poster Kajian – Pemerkasaan Kesihatan Metabolik &amp; Analitis Bioperubatan"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Kumpulan Topik (Filter) *</label>
+              <select id="krTopicInput" class="w-full px-3 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]">
+                <option value="kesihatan">Tips Kesihatan</option>
+                <option value="teknologi">Perkongsian Ilmu &amp; Kajian Teknologi</option>
+                <option value="sains_bioperubatan">Sains &amp; Bioperubatan</option>
+                <option value="akademik_sassi">Akademik &amp; SASSI</option>
+                <option value="lain_lain">Lain-lain</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Jenis Bahan Maklumat *</label>
+              <select id="krMaterialInput" class="w-full px-3 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]">
+                <option value="poster">Poster Kajian / Sudut Ilmu</option>
+                <option value="slide_deck">Slide Deck Pembentangan</option>
+                <option value="research_report">Dokumen Report Kajian</option>
+                <option value="infographic_guide">Infografik / Panduan Ringkas</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Sumber / Penulis / Organisasi</label>
+              <input type="text" id="krSourceInput" value="XR6 Labs HQ™" placeholder="Contoh: XR6 Labs HQ™ / Unit Bioperubatan"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Tarikh Siaran</label>
+              <input type="date" id="krDateInput"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">
+              Nota Mini Penyiaran Laman Utama (Maks 280 aksara – Dipaparkan terus sebagai pautan ringkas di Halaman Utama)
+            </label>
+            <input type="text" id="krMiniNoteInput" maxlength="280" placeholder="Contoh: Ringkasan poster 5 langkah pencegahan rintangan insulin &amp; panduan praktikal harian..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Keterangan / Abstrak Terperinci</label>
+            <textarea id="krDescriptionInput" rows="3" placeholder="Masukkan sinopsis kajian, isi utama poster atau konteks slide deck..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Pautan Rujukan Luaran (Pilihan – contoh: DOI Zenodo, Google Slides atau GitHub)</label>
+            <input type="url" id="krExternalUrlInput" placeholder="https://zenodo.org/..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs sm:text-sm focus:outline-none focus:border-[#D7B46A]" />
+          </div>
+
+          <!-- Lampiran sedia ada (Mod Edit Sudut Ilmu) -->
+          <div id="existingKrFilesWrap" class="hidden p-4 rounded-xl bg-[#081210] border border-[#D7B46A]/40 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#D7B46A]">Fail Bahan Sedia Ada</span>
+              <span id="existingKrFilesCount" class="text-[11px] font-mono text-gray-400"></span>
+            </div>
+            <div id="existingKrFilesList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#081210] border border-dashed border-[#39E58C]/50 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-[#39E58C]">
+                Muat Naik Poster, Slide Deck &amp; Dokumen Kajian (Hingga 10 fail &times; 50 MB)
+              </label>
+              <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
+                Sokongan penuh: <strong>Poster Imej</strong> (JPG, PNG, WEBP, SVG), <strong>Slide Deck / Report</strong> (PDF, PPTX, DOCX, XLSX), serta fail rujukan berkaitan. Sekurang-kurangnya 1 fail atau 1 pautan rujukan diperlukan.
+              </p>
+            </div>
+
+            <input type="file" id="krFileInput" multiple accept="image/*,.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.zip"
+              class="block w-full text-xs text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#D7B46A] file:text-[#081210] hover:file:opacity-90 cursor-pointer pt-1" />
+
+            <div id="krQueuedFilesWrap" class="hidden space-y-2 pt-2 border-t border-[#1A3831]">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span id="krQueuedFilesSummary" class="text-[#39E58C] font-mono"></span>
+                <button type="button" id="krClearFilesBtn" class="text-red-300 hover:text-red-200 underline cursor-pointer">
+                  Kosongkan Fail Baharu
+                </button>
+              </div>
+              <div id="krQueuedFilesList" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <div id="krStatusBox" class="hidden rounded-lg p-3 text-xs leading-relaxed"></div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+            <button type="button" id="cancelEditKrBtnFooter"
+              class="hidden px-4 py-2.5 rounded-lg bg-[#081210] border border-[#1A3831] text-gray-300 font-semibold text-xs hover:border-[#D7B46A] cursor-pointer">
+              Batal
+            </button>
+            <button type="submit" id="krPublishBtn"
+              class="px-5 py-2.5 rounded-lg bg-[#D7B46A] text-[#081210] font-bold text-xs sm:text-sm hover:opacity-95 transition cursor-pointer disabled:opacity-60">
+              Siarkan ke Sudut Ilmu
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PENAPIS KUMPULAN TOPIK + JENIS BAHAN + CARIAN -->
+      <div class="xr6-card p-4 sm:p-5 space-y-3 bg-[#0B1C18]/70">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#D7B46A]">Tapis Mengikut Kumpulan Topik:</span>
+          <span id="krFilterCountLabel" class="text-[11px] font-mono text-gray-400"></span>
+        </div>
+        <div id="krTopicFilters" class="flex flex-wrap items-center gap-2 text-xs"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="sr-only" for="krMaterialFilter">Jenis Bahan</label>
+            <select id="krMaterialFilter"
+              class="w-full px-3 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#D7B46A]">
+              <option value="all">Semua Jenis Bahan (Poster, Slide Deck, Report)</option>
+              <option value="poster">Poster Kajian / Sudut Ilmu</option>
+              <option value="slide_deck">Slide Deck Pembentangan</option>
+              <option value="research_report">Dokumen Report Kajian</option>
+              <option value="infographic_guide">Infografik / Panduan Ringkas</option>
+            </select>
+          </div>
+          <div>
+            <label class="sr-only" for="krSearchInput">Cari sumber ilmu</label>
+            <input type="search" id="krSearchInput" placeholder="Cari tajuk poster, topik atau nota mini..."
+              class="w-full px-3.5 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-white text-xs focus:outline-none focus:border-[#D7B46A]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SENARAI SUMBER ILMU & POSTER KAJIAN (COMPACT LIST + SINGLE-OPEN FULL PREVIEW) -->
+      <div id="knowledgeFeed" class="space-y-3">
+        <div class="xr6-card p-6 text-center text-xs text-gray-400">Memuatkan bahan perkongsian ilmu &amp; poster kajian...</div>
+      </div>
+    </section>
   </main>
+
+  <!-- MODAL KONGSI / SHARE -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="xr6-card w-full max-w-md p-6 border border-[#39E58C]/60 bg-[#0B1C18] space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#1A3831] pb-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#39E58C]">Kongsi Pautan Terus</p>
+          <h3 id="shareModalTitle" class="text-sm sm:text-base font-bold text-white mt-0.5 line-clamp-2"></h3>
+        </div>
+        <button type="button" id="closeShareModalBtn"
+          class="px-2.5 py-1 rounded-lg bg-[#081210] border border-[#1A3831] text-gray-300 text-xs hover:text-white cursor-pointer">
+          Tutup
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-[11px] text-gray-400">Pautan Terus Hebahan / Bahan:</label>
+        <div class="flex items-center gap-2">
+          <input type="text" id="shareUrlInput" readonly
+            class="flex-1 px-3 py-2 rounded-lg bg-[#081210] border border-[#1A3831] text-xs font-mono text-[#39E58C] focus:outline-none" />
+          <button type="button" id="copyShareUrlBtn"
+            class="shrink-0 px-3.5 py-2 rounded-lg bg-[#39E58C] text-[#081210] text-xs font-bold hover:opacity-95 cursor-pointer">
+            Salin
+          </button>
+        </div>
+        <p id="copyFeedbackText" class="hidden text-[11px] text-[#39E58C] font-semibold">Pautan telah disalin ke papan keratan!</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
+        <a id="shareWhatsappBtn" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 font-semibold hover:bg-emerald-900/80">
+          WhatsApp
+        </a>
+        <a id="shareTelegramBtn" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-sky-950/80 border border-sky-500/50 text-sky-200 font-semibold hover:bg-sky-900/80">
+          Telegram
+        </a>
+        <a id="shareFacebookBtn" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-blue-950/80 border border-blue-500/50 text-blue-200 font-semibold hover:bg-blue-900/80">
+          Facebook
+        </a>
+        <a id="shareXBtn" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-[#081210] border border-gray-600 text-gray-200 font-semibold hover:border-white">
+          X / Twitter
+        </a>
+        <a id="shareLinkedinBtn" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-indigo-950/80 border border-indigo-500/50 text-indigo-200 font-semibold hover:bg-indigo-900/80">
+          LinkedIn
+        </a>
+        <button type="button" id="shareNativeBtn"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-[#132924] border border-[#D7B46A]/50 text-[#D7B46A] font-semibold hover:bg-[#19352E] cursor-pointer">
+          Kongsi Peranti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX POSTER / IMEJ SAIZ PENUH -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-5xl flex items-center justify-between gap-3 mb-3 text-xs">
+      <span id="lightboxCaption" class="font-semibold text-white truncate"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="lightboxDownloadLink" href="#" class="px-3 py-1.5 rounded-lg bg-[#39E58C] text-[#081210] font-bold hover:opacity-90">
+          Muat Turun &darr;
+        </a>
+        <button type="button" id="closeLightboxBtn"
+          class="px-3 py-1.5 rounded-lg bg-[#0B1C18] border border-gray-500 text-white font-semibold hover:bg-gray-800 cursor-pointer">
+          Tutup &times;
+        </button>
+      </div>
+    </div>
+    <div class="w-full max-w-5xl max-h-[82vh] flex items-center justify-center overflow-auto rounded-xl border border-[#1A3831] bg-[#081210] p-2">
+      <img id="lightboxImage" src="" alt="Pratonton Poster" class="max-w-full max-h-[78vh] object-contain mx-auto" />
+    </div>
+  </div>
 
   <footer class="border-t border-[#1A3831] bg-[#060E0C] py-8 px-4 text-xs text-gray-400 mt-10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="font-bold text-white">&copy; 2026 XR6 Labs HQ&trade; – Research &amp; Engineering. Hak Cipta Terpelihara.</p>
       <div class="flex flex-wrap items-center gap-4">
+        <a href="/" class="text-gray-300 hover:text-[#39E58C]">Utama</a>
+        <a href="/tilawah" class="text-gray-300 hover:text-[#39E58C]">Tilawah &amp; Media</a>
         <a href="/contact" class="text-gray-300 hover:text-[#39E58C]">Contact</a>
         <a href="/policies" class="text-[#39E58C] hover:underline">Notis Privasi (PDPA) &amp; Polisi</a>
       </div>
@@ -132,10 +443,78 @@
   <script>
     const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
     const MAX_ATTACHMENTS = 10;
+
+    const TOPIC_META = {
+      kesihatan: {
+        label: 'Tips Kesihatan',
+        badgeCls: 'bg-emerald-950/90 border-emerald-500/50 text-[#39E58C]'
+      },
+      teknologi: {
+        label: 'Kajian Teknologi',
+        badgeCls: 'bg-sky-950/90 border-sky-500/50 text-sky-300'
+      },
+      sains_bioperubatan: {
+        label: 'Sains & Bioperubatan',
+        badgeCls: 'bg-purple-950/90 border-purple-500/50 text-purple-200'
+      },
+      akademik_sassi: {
+        label: 'Akademik & SASSI',
+        badgeCls: 'bg-amber-950/90 border-[#D7B46A]/60 text-[#D7B46A]'
+      },
+      lain_lain: {
+        label: 'Lain-lain',
+        badgeCls: 'bg-[#132924] border-[#1A3831] text-gray-200'
+      }
+    };
+
+    const MATERIAL_META = {
+      poster: {
+        label: 'Poster Kajian',
+        cls: 'bg-[#FF6A00]/15 border-[#FF6A00]/50 text-[#FF6A00]'
+      },
+      slide_deck: {
+        label: 'Slide Deck',
+        cls: 'bg-sky-950/80 border-sky-500/50 text-sky-300'
+      },
+      research_report: {
+        label: 'Report Kajian',
+        cls: 'bg-[#D7B46A]/15 border-[#D7B46A]/50 text-[#D7B46A]'
+      },
+      infographic_guide: {
+        label: 'Infografik / Panduan',
+        cls: 'bg-[#39E58C]/15 border-[#39E58C]/50 text-[#39E58C]'
+      }
+    };
+
     let isAuthorizedAdmin = false;
+
+    // State Aktiviti & Hebahan
+    let announcementsList = [];
+    let selectedAnnCategory = 'all';
+    let annSearchQuery = '';
+    let expandedAnnouncementId = null;
+    let editingAnnouncementId = null;
+    let annExistingAttachments = [];
     let pendingFiles = [];
 
+    // State Sudut Perkongsian Ilmu
+    let knowledgeResourcesList = [];
+    let selectedKrTopic = 'all';
+    let selectedKrMaterial = 'all';
+    let krSearchQuery = '';
+    let expandedResourceId = null;
+    let editingResourceId = null;
+    let krExistingAttachments = [];
+    let krPendingFiles = [];
+    const inlinePdfPreviewOpen = new Set();
+
+    // Share modal state
+    let currentShareTitle = '';
+    let currentShareUrl = '';
+    let currentShareText = '';
+
     document.getElementById('activityDateInput').valueAsDate = new Date();
+    document.getElementById('krDateInput').valueAsDate = new Date();
 
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -150,15 +529,29 @@
       return 'document';
     }
 
+    function isPdfFile(att) {
+      const m = String(att?.mime || '').toLowerCase();
+      const fname = String(att?.filename || '').toLowerCase();
+      return m === 'application/pdf' || fname.endsWith('.pdf');
+    }
+
     function getTypeBadge(type) {
       if (type === 'audio') return { label: 'AUDIO', cls: 'bg-[#D7B46A]/20 text-[#D7B46A] border-[#D7B46A]/40' };
-      if (type === 'image') return { label: 'VISUAL', cls: 'bg-emerald-950 text-[#39E58C] border-[#39E58C]/40' };
+      if (type === 'image') return { label: 'POSTER/IMEJ', cls: 'bg-emerald-950 text-[#39E58C] border-[#39E58C]/40' };
       if (type === 'video') return { label: 'VIDEO', cls: 'bg-sky-950 text-sky-300 border-sky-500/40' };
       return { label: 'DOKUMEN', cls: 'bg-[#FF6A00]/20 text-[#FF6A00] border-[#FF6A00]/40' };
     }
 
-    function showUploadStatus(msg, isError = false) {
-      const box = document.getElementById('uploadStatusBox');
+    function buildMediaViewUrl(key) {
+      return `/api/media/${encodeURIComponent(key)}`;
+    }
+
+    function buildMediaDownloadUrl(key, filename) {
+      return `/api/media/${encodeURIComponent(key)}?download=1&name=${encodeURIComponent(filename || 'fail-xr6')}`;
+    }
+
+    function showBoxMessage(boxId, msg, isError = false) {
+      const box = document.getElementById(boxId);
       box.textContent = msg;
       box.className = isError
         ? 'rounded-lg p-3 text-xs leading-relaxed bg-red-950/80 border border-red-500/60 text-red-200'
@@ -166,243 +559,164 @@
       box.classList.remove('hidden');
     }
 
-    function renderPendingFiles() {
-      const wrap = document.getElementById('queuedFilesWrap');
-      const summary = document.getElementById('queuedFilesSummary');
-      const list = document.getElementById('queuedFilesList');
+    function hideBoxMessage(boxId) {
+      document.getElementById(boxId).classList.add('hidden');
+    }
 
-      if (!pendingFiles.length) {
-        wrap.classList.add('hidden');
-        list.innerHTML = '';
-        summary.textContent = '';
+    function summariseAttachmentsBadge(files) {
+      if (!files || !files.length) {
+        return '<span class="px-2 py-0.5 rounded bg-[#081210] border border-[#1A3831] text-gray-400 text-[10px] font-mono">Teks Sahaja</span>';
+      }
+      const counts = { image: 0, document: 0, audio: 0, video: 0 };
+      files.forEach(f => {
+        const t = f.type || detectClientMediaType(f.mime, f.filename);
+        counts[t] = (counts[t] || 0) + 1;
+      });
+      const parts = [];
+      if (counts.image) parts.push(`${counts.image} Visual/Poster`);
+      if (counts.document) parts.push(`${counts.document} Dokumen`);
+      if (counts.audio) parts.push(`${counts.audio} Audio`);
+      if (counts.video) parts.push(`${counts.video} Video`);
+      return `<span class="px-2 py-0.5 rounded bg-[#081210] border border-[#D7B46A]/40 text-[#D7B46A] text-[10px] font-mono">${escapeHtml(parts.join(' · '))}</span>`;
+    }
+
+    function pauseFeedMedia(containerSelector) {
+      document.querySelectorAll(`${containerSelector} audio, ${containerSelector} video`).forEach(el => {
+        try { el.pause(); } catch {}
+      });
+    }
+
+    // =========================================================================
+    // LIGHTBOX POSTER / IMEJ
+    // =========================================================================
+    function openImageLightbox(viewUrl, downloadUrl, caption) {
+      document.getElementById('lightboxImage').src = viewUrl;
+      document.getElementById('lightboxCaption').textContent = caption || 'Pratonton Visual';
+      const dl = document.getElementById('lightboxDownloadLink');
+      dl.href = downloadUrl || viewUrl;
+      dl.setAttribute('download', caption || 'poster-xr6');
+      document.getElementById('imageLightboxModal').classList.remove('hidden');
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('imageLightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImage').src = '';
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeImageLightbox);
+    document.getElementById('imageLightboxModal').addEventListener('click', function(e) {
+      if (e.target === this) closeImageLightbox();
+    });
+
+    // =========================================================================
+    // MODAL KONGSI / SHARE (AKTIVITI & SUDUT ILMU)
+    // =========================================================================
+    function openShareModal(kind, id) {
+      let item = null;
+      let url = '';
+      let shareSummary = '';
+
+      if (kind === 'announcement') {
+        item = announcementsList.find(a => a.id === id);
+        if (!item) return;
+        url = `${window.location.origin}/announcements?aktiviti=${encodeURIComponent(id)}`;
+        shareSummary = `[XR6 Labs HQ™ • ${item.category || 'Aktiviti'}] ${item.title}`;
+      } else {
+        item = knowledgeResourcesList.find(r => r.id === id);
+        if (!item) return;
+        const topicLabel = (TOPIC_META[item.topic_group] || TOPIC_META.lain_lain).label;
+        const matLabel = (MATERIAL_META[item.material_type] || MATERIAL_META.poster).label;
+        url = `${window.location.origin}/announcements?sumber=${encodeURIComponent(id)}#sudut-ilmu`;
+        shareSummary = `[XR6 Sudut Ilmu • ${topicLabel} • ${matLabel}] ${item.title}`;
+      }
+
+      currentShareTitle = item.title;
+      currentShareUrl = url;
+      currentShareText = shareSummary;
+
+      document.getElementById('shareModalTitle').textContent = item.title;
+      document.getElementById('shareUrlInput').value = url;
+      document.getElementById('copyFeedbackText').classList.add('hidden');
+
+      const encodedUrl = encodeURIComponent(url);
+      const encodedText = encodeURIComponent(shareSummary);
+      const encodedCombo = encodeURIComponent(`${shareSummary}\n${url}`);
+
+      document.getElementById('shareWhatsappBtn').href = `https://wa.me/?text=${encodedCombo}`;
+      document.getElementById('shareTelegramBtn').href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+      document.getElementById('shareFacebookBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      document.getElementById('shareXBtn').href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+      document.getElementById('shareLinkedinBtn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+
+      const nativeBtn = document.getElementById('shareNativeBtn');
+      if (navigator.share) {
+        nativeBtn.classList.remove('opacity-50');
+      } else {
+        nativeBtn.classList.add('opacity-50');
+      }
+
+      document.getElementById('shareModal').classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+
+    document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
+    document.getElementById('shareModal').addEventListener('click', function(e) {
+      if (e.target === this) closeShareModal();
+    });
+
+    document.getElementById('copyShareUrlBtn').addEventListener('click', async function() {
+      const input = document.getElementById('shareUrlInput');
+      const feedback = document.getElementById('copyFeedbackText');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(input.value);
+        } else {
+          input.select();
+          document.execCommand('copy');
+        }
+        feedback.textContent = 'Pautan telah disalin ke papan keratan!';
+        feedback.classList.remove('hidden');
+      } catch {
+        input.select();
+        feedback.textContent = 'Sila tekan Salin / Ctrl+C pada kotak pautan.';
+        feedback.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('shareNativeBtn').addEventListener('click', async function() {
+      if (!navigator.share) {
+        document.getElementById('copyShareUrlBtn').click();
         return;
       }
+      try {
+        await navigator.share({
+          title: currentShareTitle,
+          text: currentShareText,
+          url: currentShareUrl
+        });
+      } catch {}
+    });
 
-      const totalMB = (pendingFiles.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)).toFixed(2);
-      summary.textContent = `${pendingFiles.length} / ${MAX_ATTACHMENTS} fail dalam giliran (Jumlah ${totalMB} MB)`;
-
-      list.innerHTML = pendingFiles.map((file, idx) => {
-        const mb = (file.size / (1024 * 1024)).toFixed(2);
-        const type = detectClientMediaType(file.type, file.name);
-        const badge = getTypeBadge(type);
-        return `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${badge.cls}">${badge.label}</span>
-              <span class="text-gray-100 truncate">${escapeHtml(file.name)}</span>
-              <span class="shrink-0 text-[11px] font-mono text-gray-400">(${mb} MB)</span>
-            </div>
-            <button type="button" data-remove-idx="${idx}"
-              class="shrink-0 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-red-200 text-[11px] hover:bg-red-900 cursor-pointer">
-              Buang
-            </button>
-          </div>`;
-      }).join('');
-
-      wrap.classList.remove('hidden');
-    }
-
-    document.getElementById('mediaFileInput').addEventListener('change', function() {
-      const incoming = Array.from(this.files || []);
-      if (!incoming.length) return;
-
-      const warnings = [];
-      for (const file of incoming) {
-        if (file.size <= 0) {
-          warnings.push(`"${file.name}" kosong (0 bait) dan dilangkau.`);
-          continue;
-        }
-        if (file.size > MAX_MEDIA_BYTES) {
-          const mb = (file.size / (1024 * 1024)).toFixed(1);
-          warnings.push(`"${file.name}" (${mb} MB) melebihi had maksimum 50 MB.`);
-          continue;
-        }
-        const alreadyQueued = pendingFiles.some((f) => f.name === file.name && f.size === file.size);
-        if (alreadyQueued) continue;
-
-        if (pendingFiles.length >= MAX_ATTACHMENTS) {
-          warnings.push(`Had maksimum ${MAX_ATTACHMENTS} fail untuk satu aktiviti telah dicapai.`);
-          break;
-        }
-        pendingFiles.push(file);
-      }
-
-      this.value = '';
-      renderPendingFiles();
-
-      if (warnings.length) {
-        showUploadStatus(warnings.join(' '), true);
-      } else {
-        document.getElementById('uploadStatusBox').classList.add('hidden');
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeShareModal();
+        closeImageLightbox();
       }
     });
 
-    document.getElementById('queuedFilesList').addEventListener('click', function(e) {
-      const btn = e.target.closest('button[data-remove-idx]');
-      if (!btn) return;
-      const idx = Number(btn.getAttribute('data-remove-idx'));
-      if (!Number.isNaN(idx) && idx >= 0 && idx < pendingFiles.length) {
-        pendingFiles.splice(idx, 1);
-        renderPendingFiles();
-      }
-    });
-
-    document.getElementById('clearFilesBtn').addEventListener('click', function() {
-      pendingFiles = [];
-      document.getElementById('mediaFileInput').value = '';
-      renderPendingFiles();
-    });
-
-    async function checkStorageStatus() {
-      const badge = document.getElementById('storageBadge');
-      try {
-        const res = await fetch('/api/admin/announcements/status');
-        if (!res.ok) {
-          badge.textContent = `Status R2/D1: HTTP ${res.status}`;
-          return;
-        }
-        const st = await res.json();
-        if (st.hasMediaBucket && st.dbReady) {
-          badge.textContent = `R2 & D1 Aktif (Maks ${st.maxFiles || MAX_ATTACHMENTS} fail × ${st.maxUploadMB} MB)`;
-          badge.className = 'px-2.5 py-1 rounded bg-emerald-950/70 border border-[#39E58C]/50 text-[#39E58C] font-mono';
-        } else {
-          const issues = [];
-          if (!st.hasMediaBucket) issues.push('R2 MEDIA_BUCKET tiada');
-          if (!st.dbReady) issues.push('D1: ' + (st.dbError || 'jadual tiada'));
-          badge.textContent = issues.join(' | ');
-          badge.className = 'px-2.5 py-1 rounded bg-red-950/70 border border-red-500/50 text-red-200 font-mono';
-        }
-      } catch {
-        badge.textContent = 'Gagal semak status storan';
-      }
-    }
-
-    async function checkAdminAccess() {
-      try {
-        const res = await fetch('/api/me');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.ok && (data.member.role === 'admin' || data.member.role === 'secondary_admin')) {
-          isAuthorizedAdmin = true;
-          document.getElementById('adminUploadPanel').classList.remove('hidden');
-          document.getElementById('adminRoleBadge').textContent = `${data.member.display_name} (${data.member.role})`;
-          const authLink = document.getElementById('authLink');
-          authLink.textContent = 'Panel Admin';
-          authLink.href = '/admin';
-          await checkStorageStatus();
-        }
-      } catch (e) {}
-    }
-
-    function renderAttachmentCard(att, fallbackTitle) {
-      const mediaUrl = att && att.key ? `/api/media/${encodeURIComponent(att.key)}` : '';
-      if (!mediaUrl) return '';
-      const type = att.type || detectClientMediaType(att.mime, att.filename);
-      const fname = att.filename || 'lampiran';
-
-      if (type === 'image') {
-        return `
-          <div class="rounded-xl overflow-hidden border border-[#1A3831] bg-[#081210]">
-            <img src="${mediaUrl}" alt="${escapeHtml(fname || fallbackTitle)}" class="w-full max-h-[480px] object-contain mx-auto" loading="lazy" />
-          </div>`;
-      }
-
-      if (type === 'audio') {
-        return `
-          <div class="p-4 rounded-xl bg-[#081210] border border-[#D7B46A]/50 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-[#D7B46A]">🎧 Audio Overview / Siaran Audio: ${escapeHtml(fname)}</span>
-              <a href="${mediaUrl}" download="${escapeHtml(fname)}" class="text-[#39E58C] hover:underline shrink-0">Muat Turun Audio &darr;</a>
-            </div>
-            <audio controls preload="metadata" class="w-full h-10">
-              <source src="${mediaUrl}" type="${escapeHtml(att.mime || 'audio/mpeg')}" />
-              Pelayar anda tidak menyokong pemain audio.
-            </audio>
-          </div>`;
-      }
-
-      if (type === 'video') {
-        return `
-          <div class="rounded-xl overflow-hidden border border-[#1A3831] bg-black">
-            <video controls preload="metadata" class="w-full max-h-[460px]">
-              <source src="${mediaUrl}" type="${escapeHtml(att.mime || 'video/mp4')}" />
-            </video>
-          </div>`;
-      }
-
-      return `
-        <div class="p-3.5 rounded-xl bg-[#081210] border border-[#1A3831] flex items-center justify-between gap-3 text-xs">
-          <span class="text-gray-200 truncate">📄 Lampiran Dokumen: <strong>${escapeHtml(fname)}</strong></span>
-          <a href="${mediaUrl}" target="_blank" rel="noopener" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#FF6A00] text-[#081210] font-bold hover:opacity-90">
-            Buka / Muat Turun Fail &nearr;
-          </a>
-        </div>`;
-    }
-
-    async function loadAnnouncements() {
-      const feed = document.getElementById('announcementsFeed');
-      try {
-        const res = await fetch('/api/announcements');
-        const data = await res.json();
-        if (!data.ok || !data.announcements.length) {
-          feed.innerHTML = `
-            <div class="xr6-card p-8 text-center space-y-2">
-              <p class="text-sm font-semibold text-white">Tiada pengumuman atau aktiviti aktif buat masa ini.</p>
-              <p class="text-xs text-gray-400">Hebahan terkini dan siaran Audio Overview akan dipaparkan di ruang ini.</p>
-            </div>`;
-          return;
-        }
-
-        feed.innerHTML = data.announcements.map(item => {
-          const files = Array.isArray(item.attachments) && item.attachments.length > 0
-            ? item.attachments
-            : (item.media_key ? [{
-                key: item.media_key,
-                filename: item.media_filename || 'lampiran',
-                mime: item.media_mime || 'application/octet-stream',
-                type: item.media_type || 'document'
-              }] : []);
-
-          const mediaListHtml = files.length
-            ? `<div class="space-y-3">${files.map(att => renderAttachmentCard(att, item.title)).join('')}</div>`
-            : '';
-
-          const deleteBtnHtml = isAuthorizedAdmin ? `
-            <button onclick="deleteAnnouncement('${item.id}')"
-              class="px-3 py-1 rounded-lg bg-red-950/80 border border-red-500/50 text-red-200 text-[11px] font-semibold hover:bg-red-900 transition cursor-pointer">
-              Padam Aktiviti Lama
-            </button>` : '';
-
-          const fileCountBadge = files.length > 1
-            ? `<span class="px-2 py-0.5 rounded bg-[#081210] border border-[#D7B46A]/40 text-[#D7B46A] text-[11px] font-mono">${files.length} Lampiran</span>`
-            : '';
-
-          return `
-            <article class="xr6-card p-6 sm:p-7 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#132924] border border-[#1A3831] text-[#39E58C] font-semibold">
-                    ${escapeHtml(item.category)}
-                  </span>
-                  <span class="text-gray-400">${escapeHtml(item.activity_date || '')}</span>
-                  ${fileCountBadge}
-                </div>
-                ${deleteBtnHtml}
-              </div>
-              <h2 class="text-lg sm:text-xl font-bold text-white">${escapeHtml(item.title)}</h2>
-              ${item.description ? `<p class="text-xs sm:text-sm text-gray-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.description)}</p>` : ''}
-              ${mediaListHtml}
-            </article>`;
-        }).join('');
-      } catch (err) {
-        feed.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Ralat memuatkan senarai pengumuman.</div>';
-      }
-    }
-
-    function uploadMediaWithProgress(blob, fileName, fileMime, onProgress) {
+    // =========================================================================
+    // MUAT NAIK R2 UMUM (ANNOUNCEMENTS & KNOWLEDGE RESOURCES)
+    // =========================================================================
+    function uploadMediaWithProgress(blob, fileName, fileMime, folder, onProgress) {
       return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
-        xhr.open('PUT', '/api/admin/announcements/media', true);
+        const endpoint = folder
+          ? `/api/admin/announcements/media?folder=${encodeURIComponent(folder)}`
+          : '/api/admin/announcements/media';
+        xhr.open('PUT', endpoint, true);
         xhr.withCredentials = true;
         xhr.timeout = 180000;
         xhr.setRequestHeader('Content-Type', 'application/octet-stream');
@@ -429,7 +743,7 @@
         };
 
         xhr.onerror = function() {
-          reject(new Error('Sambungan terputus semasa menghantar fail ke Cloudflare R2. Pastikan fail disimpan di storan telefon (bukan fail maya Google Drive) dan rangkaian stabil.'));
+          reject(new Error('Sambungan terputus semasa menghantar fail ke Cloudflare R2. Pastikan fail disimpan di storan peranti (bukan fail maya Google Drive) dan rangkaian stabil.'));
         };
 
         xhr.ontimeout = function() {
@@ -440,138 +754,1205 @@
       });
     }
 
+    async function processAndUploadFileList(files, folder, submitBtn, defaultLabel) {
+      const uploaded = [];
+      if (!files.length) return uploaded;
+
+      submitBtn.textContent = 'Mengesahkan fail...';
+      for (const file of files) {
+        try {
+          await file.slice(0, Math.min(file.size, 64)).arrayBuffer();
+        } catch (readErr) {
+          throw new Error(
+            `Fail "${file.name}" daripada Google Drive gagal dibaca terus oleh pelayar (${readErr?.message || 'NotReadableError'}). Sila muat turun fail ke folder Downloads peranti dahulu, kemudian pilih semula.`
+          );
+        }
+      }
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const labelIndex = files.length > 1 ? ` ${i + 1}/${files.length}` : '';
+        submitBtn.textContent = `Membaca fail${labelIndex}...`;
+
+        let buffer;
+        try {
+          buffer = await file.arrayBuffer();
+        } catch (readErr) {
+          throw new Error(
+            `Fail "${file.name}" gagal dibaca sepenuhnya (${readErr?.message || 'NotReadableError'}). Sila pastikan fail disimpan di storan tempatan peranti.`
+          );
+        }
+
+        const cleanBlob = new Blob([buffer], { type: 'application/octet-stream' });
+        submitBtn.textContent = `Memuat naik${labelIndex}: 0%...`;
+
+        const res = await uploadMediaWithProgress(
+          cleanBlob,
+          file.name,
+          file.type || 'application/octet-stream',
+          folder,
+          (pct) => { submitBtn.textContent = `Memuat naik${labelIndex}: ${pct}%...`; }
+        );
+
+        uploaded.push({
+          key: res.mediaKey,
+          filename: res.mediaFilename,
+          mime: res.mediaMime,
+          type: res.mediaType
+        });
+      }
+
+      submitBtn.textContent = defaultLabel;
+      return uploaded;
+    }
+
+    // =========================================================================
+    // KAWALAN AKSES ADMIN & STATUS R2/D1
+    // =========================================================================
+    async function checkStorageStatus() {
+      const annBadge = document.getElementById('storageBadge');
+      try {
+        const res = await fetch('/api/admin/announcements/status');
+        if (!res.ok) {
+          annBadge.textContent = `Status R2/D1: HTTP ${res.status}`;
+        } else {
+          const st = await res.json();
+          if (st.hasMediaBucket && st.dbReady) {
+            annBadge.textContent = `R2 & D1 Aktif (Maks ${st.maxFiles || MAX_ATTACHMENTS} fail × ${st.maxUploadMB} MB)`;
+            annBadge.className = 'px-2.5 py-1 rounded bg-emerald-950/70 border border-[#39E58C]/50 text-[#39E58C] font-mono';
+          } else {
+            const issues = [];
+            if (!st.hasMediaBucket) issues.push('R2 MEDIA_BUCKET tiada');
+            if (!st.dbReady) issues.push('D1: ' + (st.dbError || 'jadual tiada'));
+            annBadge.textContent = issues.join(' | ');
+            annBadge.className = 'px-2.5 py-1 rounded bg-red-950/70 border border-red-500/50 text-red-200 font-mono';
+          }
+        }
+      } catch {
+        annBadge.textContent = 'Gagal semak status storan';
+      }
+
+      const krBadge = document.getElementById('krStorageBadge');
+      try {
+        const res = await fetch('/api/admin/knowledge-resources/status');
+        if (!res.ok) {
+          krBadge.textContent = `Status Sudut Ilmu: HTTP ${res.status}`;
+        } else {
+          const st = await res.json();
+          if (st.hasMediaBucket && st.dbReady) {
+            krBadge.textContent = `R2 & Sudut Ilmu D1 Aktif (${st.maxFiles || MAX_ATTACHMENTS} fail × ${st.maxUploadMB} MB)`;
+            krBadge.className = 'px-2.5 py-1 rounded bg-emerald-950/70 border border-[#39E58C]/50 text-[#39E58C] font-mono';
+          } else {
+            const issues = [];
+            if (!st.hasMediaBucket) issues.push('R2 tiada');
+            if (!st.dbReady) issues.push('D1: ' + (st.dbError || 'ralat'));
+            krBadge.textContent = issues.join(' | ');
+            krBadge.className = 'px-2.5 py-1 rounded bg-red-950/70 border border-red-500/50 text-red-200 font-mono';
+          }
+        }
+      } catch {
+        krBadge.textContent = 'Gagal semak status Sudut Ilmu';
+      }
+    }
+
+    async function checkAdminAccess() {
+      try {
+        const res = await fetch('/api/me');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok && (data.member.role === 'admin' || data.member.role === 'secondary_admin')) {
+          isAuthorizedAdmin = true;
+          document.getElementById('adminUploadPanel').classList.remove('hidden');
+          document.getElementById('adminResourcePanel').classList.remove('hidden');
+          document.getElementById('adminAnnBadgeRow').classList.remove('hidden');
+          document.getElementById('adminRoleBadge').textContent = `${data.member.display_name} (${data.member.role})`;
+          const authLink = document.getElementById('authLink');
+          authLink.textContent = 'Panel Admin';
+          authLink.href = '/admin';
+          await checkStorageStatus();
+        }
+      } catch {}
+    }
+
+    // =========================================================================
+    // PAPARAN KAD LAMPIRAN (DIGUNAKAN OLEH AKTIVITI & SUDUT ILMU)
+    // =========================================================================
+    function renderAttachmentCard(att, fallbackTitle, options = {}) {
+      const viewUrl = att && att.key ? buildMediaViewUrl(att.key) : '';
+      if (!viewUrl) return '';
+      const dlUrl = buildMediaDownloadUrl(att.key, att.filename || 'lampiran');
+      const type = att.type || detectClientMediaType(att.mime, att.filename);
+      const fname = att.filename || 'lampiran';
+      const allowPdfEmbed = Boolean(options.allowPdfEmbed);
+      const previewId = options.previewKey || '';
+
+      if (type === 'image') {
+        const safeCaption = escapeHtml(fname || fallbackTitle || 'Poster');
+        return `
+          <div class="rounded-xl overflow-hidden border border-[#1A3831] bg-[#081210]">
+            <div class="px-3.5 py-2 border-b border-[#1A3831] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-[#39E58C] font-semibold truncate">${escapeHtml(fname)}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button"
+                  data-lightbox-url="${escapeHtml(viewUrl)}"
+                  data-lightbox-dl="${escapeHtml(dlUrl)}"
+                  data-lightbox-cap="${safeCaption}"
+                  class="px-2.5 py-1 rounded bg-[#132924] border border-[#39E58C]/50 text-[#39E58C] text-[11px] font-semibold hover:bg-[#19352E] cursor-pointer">
+                  Lihat Saiz Penuh
+                </button>
+                <a href="${dlUrl}" class="px-2.5 py-1 rounded bg-[#0E1F1B] border border-[#1A3831] text-gray-200 text-[11px] font-semibold hover:border-[#D7B46A]">
+                  Muat Turun &darr;
+                </a>
+              </div>
+            </div>
+            <img src="${viewUrl}" alt="${safeCaption}"
+              data-lightbox-url="${escapeHtml(viewUrl)}"
+              data-lightbox-dl="${escapeHtml(dlUrl)}"
+              data-lightbox-cap="${safeCaption}"
+              class="w-full max-h-[520px] object-contain mx-auto cursor-zoom-in" loading="lazy" />
+          </div>`;
+      }
+
+      if (type === 'audio') {
+        return `
+          <div class="p-4 rounded-xl bg-[#081210] border border-[#D7B46A]/50 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#D7B46A]">Siaran Audio: ${escapeHtml(fname)}</span>
+              <a href="${dlUrl}" class="text-[#39E58C] hover:underline shrink-0">Muat Turun Audio &darr;</a>
+            </div>
+            <audio controls preload="metadata" class="w-full h-10">
+              <source src="${viewUrl}" type="${escapeHtml(att.mime || 'audio/mpeg')}" />
+              Pelayar anda tidak menyokong pemain audio.
+            </audio>
+          </div>`;
+      }
+
+      if (type === 'video') {
+        return `
+          <div class="rounded-xl overflow-hidden border border-[#1A3831] bg-black">
+            <video controls preload="metadata" class="w-full max-h-[460px]">
+              <source src="${viewUrl}" type="${escapeHtml(att.mime || 'video/mp4')}" />
+            </video>
+          </div>`;
+      }
+
+      const isPdf = isPdfFile(att);
+      const isEmbedOpen = isPdf && allowPdfEmbed && previewId && inlinePdfPreviewOpen.has(previewId);
+
+      return `
+        <div class="rounded-xl bg-[#081210] border border-[#1A3831] overflow-hidden">
+          <div class="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="text-gray-200 truncate">Dokumen / Slide: <strong>${escapeHtml(fname)}</strong></span>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${(isPdf && allowPdfEmbed && previewId) ? `
+                <button type="button" data-toggle-pdf="${escapeHtml(previewId)}"
+                  class="px-3 py-1.5 rounded-lg bg-[#132924] border border-[#39E58C]/50 text-[#39E58C] font-bold hover:bg-[#19352E] cursor-pointer">
+                  ${isEmbedOpen ? 'Tutup Pratonton PDF' : 'Pratonton Terus'}
+                </button>` : ''}
+              <a href="${viewUrl}" target="_blank" rel="noopener"
+                class="px-3 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#D7B46A]/50 text-[#D7B46A] font-bold hover:bg-[#132924]">
+                Buka &nearr;
+              </a>
+              <a href="${dlUrl}"
+                class="px-3 py-1.5 rounded-lg bg-[#FF6A00] text-[#081210] font-bold hover:opacity-90">
+                Muat Turun &darr;
+              </a>
+            </div>
+          </div>
+          ${isEmbedOpen ? `
+            <div class="border-t border-[#1A3831] bg-[#050B0A]">
+              <iframe src="${viewUrl}#view=FitH" title="${escapeHtml(fname)}" class="w-full h-[520px] border-0"></iframe>
+            </div>` : ''}
+        </div>`;
+    }
+
+    document.addEventListener('click', function(e) {
+      const target = e.target.closest('[data-lightbox-url]');
+      if (!target) return;
+      openImageLightbox(
+        target.getAttribute('data-lightbox-url'),
+        target.getAttribute('data-lightbox-dl'),
+        target.getAttribute('data-lightbox-cap')
+      );
+    });
+
+    // =========================================================================
+    // SEKSYEN 1: LOGIK AKTIVITI & HEBAHAN (CREATE, EDIT, SHARE, ACCORDION)
+    // =========================================================================
+    function renderAnnPendingFiles() {
+      const wrap = document.getElementById('queuedFilesWrap');
+      const summary = document.getElementById('queuedFilesSummary');
+      const list = document.getElementById('queuedFilesList');
+
+      if (!pendingFiles.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        summary.textContent = '';
+        return;
+      }
+
+      const totalMB = (pendingFiles.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)).toFixed(2);
+      summary.textContent = `${pendingFiles.length} fail baharu dalam giliran (Jumlah ${totalMB} MB)`;
+
+      list.innerHTML = pendingFiles.map((file, idx) => {
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        const type = detectClientMediaType(file.type, file.name);
+        const badge = getTypeBadge(type);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${badge.cls}">${badge.label}</span>
+              <span class="text-gray-100 truncate">${escapeHtml(file.name)}</span>
+              <span class="shrink-0 text-[11px] font-mono text-gray-400">(${mb} MB)</span>
+            </div>
+            <button type="button" data-remove-ann-pending="${idx}"
+              class="shrink-0 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-red-200 text-[11px] hover:bg-red-900 cursor-pointer">
+              Buang
+            </button>
+          </div>`;
+      }).join('');
+
+      wrap.classList.remove('hidden');
+    }
+
+    function renderAnnExistingFiles() {
+      const wrap = document.getElementById('existingAnnFilesWrap');
+      const list = document.getElementById('existingAnnFilesList');
+      const count = document.getElementById('existingAnnFilesCount');
+
+      if (!editingAnnouncementId || !annExistingAttachments.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        count.textContent = '';
+        return;
+      }
+
+      count.textContent = `${annExistingAttachments.length} fail dikekalkan`;
+      list.innerHTML = annExistingAttachments.map((att, idx) => {
+        const badge = getTypeBadge(att.type || detectClientMediaType(att.mime, att.filename));
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${badge.cls}">${badge.label}</span>
+              <span class="text-gray-100 truncate">${escapeHtml(att.filename || 'lampiran')}</span>
+            </div>
+            <button type="button" data-remove-ann-existing="${idx}"
+              class="shrink-0 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-red-200 text-[11px] hover:bg-red-900 cursor-pointer">
+              Gugurkan
+            </button>
+          </div>`;
+      }).join('');
+
+      wrap.classList.remove('hidden');
+    }
+
+    document.getElementById('mediaFileInput').addEventListener('change', function() {
+      const incoming = Array.from(this.files || []);
+      if (!incoming.length) return;
+
+      const warnings = [];
+      for (const file of incoming) {
+        if (file.size <= 0) {
+          warnings.push(`"${file.name}" kosong (0 bait) dan dilangkau.`);
+          continue;
+        }
+        if (file.size > MAX_MEDIA_BYTES) {
+          const mb = (file.size / (1024 * 1024)).toFixed(1);
+          warnings.push(`"${file.name}" (${mb} MB) melebihi had maksimum 50 MB.`);
+          continue;
+        }
+        if (pendingFiles.some(f => f.name === file.name && f.size === file.size)) continue;
+        if (annExistingAttachments.length + pendingFiles.length >= MAX_ATTACHMENTS) {
+          warnings.push(`Had maksimum ${MAX_ATTACHMENTS} fail untuk satu aktiviti telah dicapai.`);
+          break;
+        }
+        pendingFiles.push(file);
+      }
+
+      this.value = '';
+      renderAnnPendingFiles();
+
+      if (warnings.length) {
+        showBoxMessage('uploadStatusBox', warnings.join(' '), true);
+      } else {
+        hideBoxMessage('uploadStatusBox');
+      }
+    });
+
+    document.getElementById('queuedFilesList').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-remove-ann-pending]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-remove-ann-pending'));
+      if (!Number.isNaN(idx) && idx >= 0 && idx < pendingFiles.length) {
+        pendingFiles.splice(idx, 1);
+        renderAnnPendingFiles();
+      }
+    });
+
+    document.getElementById('existingAnnFilesList').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-remove-ann-existing]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-remove-ann-existing'));
+      if (!Number.isNaN(idx) && idx >= 0 && idx < annExistingAttachments.length) {
+        annExistingAttachments.splice(idx, 1);
+        renderAnnExistingFiles();
+      }
+    });
+
+    document.getElementById('clearFilesBtn').addEventListener('click', function() {
+      pendingFiles = [];
+      document.getElementById('mediaFileInput').value = '';
+      renderAnnPendingFiles();
+    });
+
+    function resetAnnouncementForm() {
+      editingAnnouncementId = null;
+      annExistingAttachments = [];
+      pendingFiles = [];
+      document.getElementById('announcementForm').reset();
+      document.getElementById('activityDateInput').valueAsDate = new Date();
+      document.getElementById('annFormModeBadge').textContent = 'Mod Pentadbir Sahaja';
+      document.getElementById('annFormHeading').textContent = 'Siarkan Pengumuman / Aktiviti Baharu';
+      document.getElementById('publishBtn').textContent = 'Siarkan Sekarang';
+      document.getElementById('cancelEditAnnBtn').classList.add('hidden');
+      document.getElementById('cancelEditAnnBtnFooter').classList.add('hidden');
+      renderAnnExistingFiles();
+      renderAnnPendingFiles();
+    }
+
+    function startEditAnnouncement(id) {
+      const item = announcementsList.find(a => a.id === id);
+      if (!item) return;
+
+      editingAnnouncementId = item.id;
+      document.getElementById('titleInput').value = item.title || '';
+      const catSelect = document.getElementById('categoryInput');
+      if (Array.from(catSelect.options).some(o => o.value === item.category)) {
+        catSelect.value = item.category;
+      } else if (item.category) {
+        const opt = document.createElement('option');
+        opt.value = item.category;
+        opt.textContent = item.category;
+        catSelect.appendChild(opt);
+        catSelect.value = item.category;
+      }
+      document.getElementById('activityDateInput').value = item.activity_date || new Date().toISOString().slice(0, 10);
+      document.getElementById('descriptionInput').value = item.description || '';
+
+      annExistingAttachments = Array.isArray(item.attachments) && item.attachments.length
+        ? item.attachments.map(a => ({ ...a }))
+        : (item.media_key ? [{
+            key: item.media_key,
+            filename: item.media_filename || 'lampiran',
+            mime: item.media_mime || 'application/octet-stream',
+            type: item.media_type || 'document'
+          }] : []);
+
+      pendingFiles = [];
+      renderAnnExistingFiles();
+      renderAnnPendingFiles();
+
+      document.getElementById('annFormModeBadge').textContent = 'Mod Suntingan Aktiviti';
+      document.getElementById('annFormHeading').textContent = `Sunting: ${item.title}`;
+      document.getElementById('publishBtn').textContent = 'Simpan Kemas Kini Aktiviti';
+      document.getElementById('cancelEditAnnBtn').classList.remove('hidden');
+      document.getElementById('cancelEditAnnBtnFooter').classList.remove('hidden');
+      hideBoxMessage('uploadStatusBox');
+
+      document.getElementById('adminUploadPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('cancelEditAnnBtn').addEventListener('click', resetAnnouncementForm);
+    document.getElementById('cancelEditAnnBtnFooter').addEventListener('click', resetAnnouncementForm);
+
+    function renderAnnCategoryFilters() {
+      const container = document.getElementById('annCategoryFilters');
+      const categories = ['all', 'Aktiviti', 'Pengumuman', 'Audio Overview', 'Program SASSI'];
+      const extraCats = announcementsList
+        .map(a => a.category)
+        .filter(c => c && !categories.includes(c));
+      const uniqueCats = [...categories, ...new Set(extraCats)];
+
+      container.innerHTML = uniqueCats.map(cat => {
+        const active = selectedAnnCategory === cat;
+        const count = cat === 'all'
+          ? announcementsList.length
+          : announcementsList.filter(a => a.category === cat).length;
+        const label = cat === 'all' ? 'Semua Kategori' : cat;
+        return `
+          <button type="button" data-ann-cat="${escapeHtml(cat)}"
+            class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-[#39E58C] text-[#081210] border-[#39E58C]'
+                : 'bg-[#0B1C18] text-gray-300 border-[#1A3831] hover:border-[#39E58C]/60'
+            }">
+            ${escapeHtml(label)} <span class="opacity-75 font-mono">(${count})</span>
+          </button>`;
+      }).join('');
+    }
+
+    document.getElementById('annCategoryFilters').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-ann-cat]');
+      if (!btn) return;
+      selectedAnnCategory = btn.getAttribute('data-ann-cat') || 'all';
+      renderAnnCategoryFilters();
+      renderAnnouncementsFeed();
+    });
+
+    document.getElementById('annSearchInput').addEventListener('input', function() {
+      annSearchQuery = this.value.trim().toLowerCase();
+      renderAnnouncementsFeed();
+    });
+
+    function toggleAnnouncementExpand(id) {
+      pauseFeedMedia('#announcementsFeed');
+      expandedAnnouncementId = (expandedAnnouncementId === id) ? null : id;
+      renderAnnouncementsFeed();
+    }
+
+    function renderAnnouncementsFeed() {
+      const feed = document.getElementById('announcementsFeed');
+      document.getElementById('annQuickCount').textContent = String(announcementsList.length);
+
+      const filtered = announcementsList.filter(item => {
+        if (selectedAnnCategory !== 'all' && item.category !== selectedAnnCategory) return false;
+        if (annSearchQuery) {
+          const hay = `${item.title || ''} ${item.category || ''} ${item.description || ''}`.toLowerCase();
+          if (!hay.includes(annSearchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = `
+          <div class="xr6-card p-7 text-center space-y-2">
+            <p class="text-sm font-semibold text-white">Tiada aktiviti atau hebahan yang sepadan ditemui.</p>
+            <p class="text-xs text-gray-400">Cuba tukar penapis kategori atau kata carian.</p>
+          </div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(item => {
+        const files = Array.isArray(item.attachments) && item.attachments.length > 0
+          ? item.attachments
+          : (item.media_key ? [{
+              key: item.media_key,
+              filename: item.media_filename || 'lampiran',
+              mime: item.media_mime || 'application/octet-stream',
+              type: item.media_type || 'document'
+            }] : []);
+
+        const isExpanded = expandedAnnouncementId === item.id;
+
+        const adminBtns = isAuthorizedAdmin ? `
+          <button type="button" data-ann-action="edit" data-ann-id="${escapeHtml(item.id)}"
+            class="px-2.5 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#D7B46A]/60 text-[#D7B46A] text-[11px] font-semibold hover:bg-[#132924] transition cursor-pointer">
+            Edit
+          </button>
+          <button type="button" data-ann-action="delete" data-ann-id="${escapeHtml(item.id)}"
+            class="px-2.5 py-1.5 rounded-lg bg-red-950/80 border border-red-500/50 text-red-200 text-[11px] font-semibold hover:bg-red-900 transition cursor-pointer">
+            Padam
+          </button>` : '';
+
+        const mediaListHtml = files.length
+          ? `<div class="space-y-3 pt-2">${files.map(att => renderAttachmentCard(att, item.title, { allowPdfEmbed: true, previewKey: `ann-${item.id}-${att.key}` })).join('')}</div>`
+          : '';
+
+        return `
+          <article data-ann-card-id="${escapeHtml(item.id)}"
+            class="xr6-card transition border ${isExpanded ? 'border-[#39E58C]/80 bg-[#0B1C18]' : 'border-[#1A3831] hover:border-[#39E58C]/40'}">
+            <!-- BARIS MINIMIZE (SENTIASA DIPAPARKAN) -->
+            <div class="p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-full bg-[#132924] border border-[#1A3831] text-[#39E58C] font-semibold">
+                    ${escapeHtml(item.category || 'Aktiviti')}
+                  </span>
+                  <span class="text-gray-400 font-mono">${escapeHtml(item.activity_date || '')}</span>
+                  ${summariseAttachmentsBadge(files)}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-white leading-snug ${isExpanded ? '' : 'line-clamp-2'}">
+                  ${escapeHtml(item.title)}
+                </h3>
+                ${(!isExpanded && item.description) ? `
+                  <p class="text-xs text-gray-400 truncate">${escapeHtml(item.description)}</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" data-ann-action="toggle" data-ann-id="${escapeHtml(item.id)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    isExpanded
+                      ? 'bg-[#D7B46A] text-[#081210]'
+                      : 'bg-[#39E58C] text-[#081210] hover:opacity-90'
+                  }">
+                  ${isExpanded ? 'Tutup' : 'Paparkan'}
+                </button>
+                <button type="button" data-ann-action="share" data-ann-id="${escapeHtml(item.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-[#081210] border border-[#39E58C]/50 text-[#39E58C] text-xs font-semibold hover:bg-[#132924] transition cursor-pointer">
+                  Kongsi
+                </button>
+                ${adminBtns}
+              </div>
+            </div>
+
+            <!-- PAPARAN PENUH (SINGLE-OPEN ACCORDION) -->
+            ${isExpanded ? `
+              <div class="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-[#1A3831] space-y-4">
+                ${item.description
+                  ? `<div class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(item.description)}</div>`
+                  : '<p class="text-xs text-gray-400 italic">Tiada huraian teks tambahan.</p>'}
+                ${mediaListHtml}
+              </div>` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    document.getElementById('announcementsFeed').addEventListener('click', function(e) {
+      const pdfBtn = e.target.closest('button[data-toggle-pdf]');
+      if (pdfBtn) {
+        const key = pdfBtn.getAttribute('data-toggle-pdf');
+        if (inlinePdfPreviewOpen.has(key)) inlinePdfPreviewOpen.delete(key);
+        else inlinePdfPreviewOpen.add(key);
+        renderAnnouncementsFeed();
+        return;
+      }
+
+      const btn = e.target.closest('button[data-ann-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-ann-action');
+      const id = btn.getAttribute('data-ann-id');
+      if (action === 'toggle') toggleAnnouncementExpand(id);
+      else if (action === 'share') openShareModal('announcement', id);
+      else if (action === 'edit') startEditAnnouncement(id);
+      else if (action === 'delete') deleteAnnouncement(id);
+    });
+
+    async function loadAnnouncements() {
+      const feed = document.getElementById('announcementsFeed');
+      try {
+        const res = await fetch('/api/announcements');
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Ralat pelayan');
+        announcementsList = Array.isArray(data.announcements) ? data.announcements : [];
+        renderAnnCategoryFilters();
+        renderAnnouncementsFeed();
+      } catch {
+        feed.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Ralat memuatkan senarai pengumuman.</div>';
+      }
+    }
+
     document.getElementById('announcementForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('publishBtn');
       const title = document.getElementById('titleInput').value.trim();
       if (!title) {
-        showUploadStatus('Tajuk aktiviti wajib diisi.', true);
+        showBoxMessage('uploadStatusBox', 'Tajuk aktiviti wajib diisi.', true);
         return;
       }
 
-      if (pendingFiles.length > MAX_ATTACHMENTS) {
-        showUploadStatus(`Maksimum ${MAX_ATTACHMENTS} fail dibenarkan untuk satu aktiviti.`, true);
+      const totalCount = annExistingAttachments.length + pendingFiles.length;
+      if (totalCount > MAX_ATTACHMENTS) {
+        showBoxMessage('uploadStatusBox', `Jumlah lampiran (${totalCount}) melebihi had maksimum ${MAX_ATTACHMENTS} fail.`, true);
         return;
       }
 
       btn.disabled = true;
-      document.getElementById('uploadStatusBox').classList.add('hidden');
+      hideBoxMessage('uploadStatusBox');
 
       try {
-        const uploadedAttachments = [];
+        const newlyUploaded = await processAndUploadFileList(
+          pendingFiles,
+          'announcements',
+          btn,
+          editingAnnouncementId ? 'Menyimpan kemas kini...' : 'Menyiarkan...'
+        );
 
-        if (pendingFiles.length > 0) {
-          btn.textContent = 'Mengesahkan fail...';
-          for (const file of pendingFiles) {
-            try {
-              await file.slice(0, Math.min(file.size, 64)).arrayBuffer();
-            } catch (readErr) {
-              showUploadStatus(
-                `Fail "${file.name}" daripada Google Drive gagal dibaca terus oleh pelayar (${readErr?.message || 'NotReadableError'}). Sila muat turun fail itu ke folder Downloads peranti dahulu, kemudian pilih semula.`,
-                true
-              );
-              return;
-            }
-          }
-
-          for (let i = 0; i < pendingFiles.length; i++) {
-            const file = pendingFiles[i];
-            const labelIndex = pendingFiles.length > 1 ? ` ${i + 1}/${pendingFiles.length}` : '';
-            btn.textContent = `Membaca fail${labelIndex}...`;
-
-            let buffer;
-            try {
-              buffer = await file.arrayBuffer();
-            } catch (readErr) {
-              showUploadStatus(
-                `Fail "${file.name}" gagal dibaca sepenuhnya (${readErr?.message || 'NotReadableError'}). Sila pastikan fail disimpan di storan tempatan peranti.`,
-                true
-              );
-              return;
-            }
-
-            const cleanBlob = new Blob([buffer], { type: 'application/octet-stream' });
-            btn.textContent = `Memuat naik${labelIndex}: 0%...`;
-
-            const uploaded = await uploadMediaWithProgress(
-              cleanBlob,
-              file.name,
-              file.type || 'application/octet-stream',
-              (pct) => { btn.textContent = `Memuat naik${labelIndex}: ${pct}%...`; }
-            );
-
-            uploadedAttachments.push({
-              key: uploaded.mediaKey,
-              filename: uploaded.mediaFilename,
-              mime: uploaded.mediaMime,
-              type: uploaded.mediaType
-            });
-          }
-        }
-
-        btn.textContent = 'Menyiarkan...';
+        const combinedAttachments = [...annExistingAttachments, ...newlyUploaded];
         const payload = {
           title,
           category: document.getElementById('categoryInput').value,
           activity_date: document.getElementById('activityDateInput').value,
           description: document.getElementById('descriptionInput').value.trim(),
-          attachments: uploadedAttachments
+          attachments: combinedAttachments
         };
 
-        const res = await fetch('/api/admin/announcements', {
-          method: 'POST',
+        const isEdit = Boolean(editingAnnouncementId);
+        const endpoint = isEdit
+          ? `/api/admin/announcements/${encodeURIComponent(editingAnnouncementId)}`
+          : '/api/admin/announcements';
+
+        const res = await fetch(endpoint, {
+          method: isEdit ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
 
         const rawText = await res.text();
         let data = null;
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          showUploadStatus(`Ralat pelayan (HTTP ${res.status}): ${rawText.slice(0, 180)}`, true);
+        try { data = JSON.parse(rawText); } catch {
+          showBoxMessage('uploadStatusBox', `Ralat pelayan (HTTP ${res.status}): ${rawText.slice(0, 180)}`, true);
           return;
         }
 
         if (res.ok && data && data.ok) {
-          this.reset();
-          pendingFiles = [];
-          renderPendingFiles();
-          document.getElementById('activityDateInput').valueAsDate = new Date();
-          const successMsg = uploadedAttachments.length > 0
-            ? `Berjaya disiarkan ke ruangan aktiviti bersama ${uploadedAttachments.length} fail lampiran!`
-            : 'Berjaya disiarkan ke ruangan aktiviti!';
-          showUploadStatus(successMsg, false);
+          const savedId = data.id || editingAnnouncementId;
+          resetAnnouncementForm();
+          expandedAnnouncementId = savedId;
+          showBoxMessage(
+            'uploadStatusBox',
+            isEdit ? 'Aktiviti & hebahan berjaya dikemas kini!' : 'Berjaya disiarkan ke ruangan aktiviti & hebahan!',
+            false
+          );
           await loadAnnouncements();
         } else {
-          showUploadStatus((data && data.error) ? data.error : `Gagal menyiarkan (HTTP ${res.status}).`, true);
+          showBoxMessage('uploadStatusBox', (data && data.error) ? data.error : `Gagal menyimpan (HTTP ${res.status}).`, true);
         }
       } catch (err) {
-        showUploadStatus(err && err.message ? err.message : 'Ralat sambungan pelayar.', true);
+        showBoxMessage('uploadStatusBox', err && err.message ? err.message : 'Ralat sambungan pelayar.', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Siarkan Sekarang';
+        btn.textContent = editingAnnouncementId ? 'Simpan Kemas Kini Aktiviti' : 'Siarkan Sekarang';
       }
     });
 
     async function deleteAnnouncement(id) {
-      if (!confirm('Adakah anda pasti mahu memadam aktiviti lama ini secara kekal?')) return;
+      if (!confirm('Adakah anda pasti mahu memadam aktiviti ini secara kekal?')) return;
       try {
         const res = await fetch(`/api/admin/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' });
         const data = await res.json();
         if (data.ok) {
-          loadAnnouncements();
+          if (expandedAnnouncementId === id) expandedAnnouncementId = null;
+          if (editingAnnouncementId === id) resetAnnouncementForm();
+          await loadAnnouncements();
         } else {
-          showUploadStatus(data.error || 'Gagal memadam aktiviti.', true);
+          showBoxMessage('uploadStatusBox', data.error || 'Gagal memadam aktiviti.', true);
         }
       } catch (err) {
-        showUploadStatus('Ralat semasa memadam aktiviti: ' + (err.message || ''), true);
+        showBoxMessage('uploadStatusBox', 'Ralat semasa memadam aktiviti: ' + (err.message || ''), true);
+      }
+    }
+
+    // =========================================================================
+    // SEKSYEN 2: SUDUT PERKONGSIAN ILMU & POSTER KAJIAN (CREATE, EDIT, FILTER)
+    // =========================================================================
+    function renderKrPendingFiles() {
+      const wrap = document.getElementById('krQueuedFilesWrap');
+      const summary = document.getElementById('krQueuedFilesSummary');
+      const list = document.getElementById('krQueuedFilesList');
+
+      if (!krPendingFiles.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        summary.textContent = '';
+        return;
+      }
+
+      const totalMB = (krPendingFiles.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)).toFixed(2);
+      summary.textContent = `${krPendingFiles.length} fail baharu dalam giliran (Jumlah ${totalMB} MB)`;
+
+      list.innerHTML = krPendingFiles.map((file, idx) => {
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        const type = detectClientMediaType(file.type, file.name);
+        const badge = getTypeBadge(type);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${badge.cls}">${badge.label}</span>
+              <span class="text-gray-100 truncate">${escapeHtml(file.name)}</span>
+              <span class="shrink-0 text-[11px] font-mono text-gray-400">(${mb} MB)</span>
+            </div>
+            <button type="button" data-remove-kr-pending="${idx}"
+              class="shrink-0 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-red-200 text-[11px] hover:bg-red-900 cursor-pointer">
+              Buang
+            </button>
+          </div>`;
+      }).join('');
+
+      wrap.classList.remove('hidden');
+    }
+
+    function renderKrExistingFiles() {
+      const wrap = document.getElementById('existingKrFilesWrap');
+      const list = document.getElementById('existingKrFilesList');
+      const count = document.getElementById('existingKrFilesCount');
+
+      if (!editingResourceId || !krExistingAttachments.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        count.textContent = '';
+        return;
+      }
+
+      count.textContent = `${krExistingAttachments.length} fail dikekalkan`;
+      list.innerHTML = krExistingAttachments.map((att, idx) => {
+        const badge = getTypeBadge(att.type || detectClientMediaType(att.mime, att.filename));
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1F1B] border border-[#1A3831] text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${badge.cls}">${badge.label}</span>
+              <span class="text-gray-100 truncate">${escapeHtml(att.filename || 'lampiran')}</span>
+            </div>
+            <button type="button" data-remove-kr-existing="${idx}"
+              class="shrink-0 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-red-200 text-[11px] hover:bg-red-900 cursor-pointer">
+              Gugurkan
+            </button>
+          </div>`;
+      }).join('');
+
+      wrap.classList.remove('hidden');
+    }
+
+    document.getElementById('krFileInput').addEventListener('change', function() {
+      const incoming = Array.from(this.files || []);
+      if (!incoming.length) return;
+
+      const warnings = [];
+      for (const file of incoming) {
+        if (file.size <= 0) {
+          warnings.push(`"${file.name}" kosong (0 bait) dan dilangkau.`);
+          continue;
+        }
+        if (file.size > MAX_MEDIA_BYTES) {
+          const mb = (file.size / (1024 * 1024)).toFixed(1);
+          warnings.push(`"${file.name}" (${mb} MB) melebihi had maksimum 50 MB.`);
+          continue;
+        }
+        if (krPendingFiles.some(f => f.name === file.name && f.size === file.size)) continue;
+        if (krExistingAttachments.length + krPendingFiles.length >= MAX_ATTACHMENTS) {
+          warnings.push(`Had maksimum ${MAX_ATTACHMENTS} fail untuk satu bahan telah dicapai.`);
+          break;
+        }
+        krPendingFiles.push(file);
+      }
+
+      this.value = '';
+      renderKrPendingFiles();
+
+      if (warnings.length) {
+        showBoxMessage('krStatusBox', warnings.join(' '), true);
+      } else {
+        hideBoxMessage('krStatusBox');
+      }
+    });
+
+    document.getElementById('krQueuedFilesList').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-remove-kr-pending]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-remove-kr-pending'));
+      if (!Number.isNaN(idx) && idx >= 0 && idx < krPendingFiles.length) {
+        krPendingFiles.splice(idx, 1);
+        renderKrPendingFiles();
+      }
+    });
+
+    document.getElementById('existingKrFilesList').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-remove-kr-existing]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-remove-kr-existing'));
+      if (!Number.isNaN(idx) && idx >= 0 && idx < krExistingAttachments.length) {
+        krExistingAttachments.splice(idx, 1);
+        renderKrExistingFiles();
+      }
+    });
+
+    document.getElementById('krClearFilesBtn').addEventListener('click', function() {
+      krPendingFiles = [];
+      document.getElementById('krFileInput').value = '';
+      renderKrPendingFiles();
+    });
+
+    function resetKrForm() {
+      editingResourceId = null;
+      krExistingAttachments = [];
+      krPendingFiles = [];
+      document.getElementById('knowledgeResourceForm').reset();
+      document.getElementById('krSourceInput').value = 'XR6 Labs HQ™';
+      document.getElementById('krDateInput').valueAsDate = new Date();
+      document.getElementById('krFormModeBadge').textContent = 'Mod Pentadbir • Sudut Ilmu';
+      document.getElementById('krFormHeading').textContent = 'Siarkan Poster Kajian, Slide Deck atau Dokumen Report';
+      document.getElementById('krPublishBtn').textContent = 'Siarkan ke Sudut Ilmu';
+      document.getElementById('cancelEditKrBtn').classList.add('hidden');
+      document.getElementById('cancelEditKrBtnFooter').classList.add('hidden');
+      renderKrExistingFiles();
+      renderKrPendingFiles();
+    }
+
+    function startEditResource(id) {
+      const item = knowledgeResourcesList.find(r => r.id === id);
+      if (!item) return;
+
+      editingResourceId = item.id;
+      document.getElementById('krTitleInput').value = item.title || '';
+      document.getElementById('krTopicInput').value = TOPIC_META[item.topic_group] ? item.topic_group : 'lain_lain';
+      document.getElementById('krMaterialInput').value = MATERIAL_META[item.material_type] ? item.material_type : 'poster';
+      document.getElementById('krSourceInput').value = item.source_org || 'XR6 Labs HQ™';
+      document.getElementById('krDateInput').value = item.published_date || new Date().toISOString().slice(0, 10);
+      document.getElementById('krMiniNoteInput').value = item.mini_note || '';
+      document.getElementById('krDescriptionInput').value = item.description || '';
+      document.getElementById('krExternalUrlInput').value = item.external_url || '';
+
+      krExistingAttachments = Array.isArray(item.attachments) ? item.attachments.map(a => ({ ...a })) : [];
+      krPendingFiles = [];
+      renderKrExistingFiles();
+      renderKrPendingFiles();
+
+      document.getElementById('krFormModeBadge').textContent = 'Mod Suntingan • Sudut Ilmu';
+      document.getElementById('krFormHeading').textContent = `Sunting Bahan: ${item.title}`;
+      document.getElementById('krPublishBtn').textContent = 'Simpan Kemas Kini Bahan';
+      document.getElementById('cancelEditKrBtn').classList.remove('hidden');
+      document.getElementById('cancelEditKrBtnFooter').classList.remove('hidden');
+      hideBoxMessage('krStatusBox');
+
+      document.getElementById('adminResourcePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('cancelEditKrBtn').addEventListener('click', resetKrForm);
+    document.getElementById('cancelEditKrBtnFooter').addEventListener('click', resetKrForm);
+
+    function renderKrTopicFilters() {
+      const container = document.getElementById('krTopicFilters');
+      const keys = ['all', 'kesihatan', 'teknologi', 'sains_bioperubatan', 'akademik_sassi', 'lain_lain'];
+
+      container.innerHTML = keys.map(k => {
+        const active = selectedKrTopic === k;
+        const count = k === 'all'
+          ? knowledgeResourcesList.length
+          : knowledgeResourcesList.filter(r => r.topic_group === k).length;
+        const label = k === 'all' ? 'Semua Kumpulan Topik' : TOPIC_META[k].label;
+        return `
+          <button type="button" data-kr-topic="${escapeHtml(k)}"
+            class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-[#D7B46A] text-[#081210] border-[#D7B46A]'
+                : 'bg-[#081210] text-gray-300 border-[#1A3831] hover:border-[#D7B46A]/60'
+            }">
+            ${escapeHtml(label)} <span class="opacity-75 font-mono">(${count})</span>
+          </button>`;
+      }).join('');
+    }
+
+    document.getElementById('krTopicFilters').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-kr-topic]');
+      if (!btn) return;
+      selectedKrTopic = btn.getAttribute('data-kr-topic') || 'all';
+      renderKrTopicFilters();
+      renderKnowledgeFeed();
+    });
+
+    document.getElementById('krMaterialFilter').addEventListener('change', function() {
+      selectedKrMaterial = this.value || 'all';
+      renderKnowledgeFeed();
+    });
+
+    document.getElementById('krSearchInput').addEventListener('input', function() {
+      krSearchQuery = this.value.trim().toLowerCase();
+      renderKnowledgeFeed();
+    });
+
+    function toggleResourceExpand(id) {
+      pauseFeedMedia('#knowledgeFeed');
+      expandedResourceId = (expandedResourceId === id) ? null : id;
+      renderKnowledgeFeed();
+    }
+
+    function renderKnowledgeFeed() {
+      const feed = document.getElementById('knowledgeFeed');
+      document.getElementById('krQuickCount').textContent = String(knowledgeResourcesList.length);
+
+      const filtered = knowledgeResourcesList.filter(item => {
+        if (selectedKrTopic !== 'all' && item.topic_group !== selectedKrTopic) return false;
+        if (selectedKrMaterial !== 'all' && item.material_type !== selectedKrMaterial) return false;
+        if (krSearchQuery) {
+          const hay = `${item.title || ''} ${item.mini_note || ''} ${item.description || ''} ${item.source_org || ''}`.toLowerCase();
+          if (!hay.includes(krSearchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('krFilterCountLabel').textContent = `${filtered.length} / ${knowledgeResourcesList.length} bahan dipaparkan`;
+
+      if (!filtered.length) {
+        feed.innerHTML = `
+          <div class="xr6-card p-8 text-center space-y-2">
+            <p class="text-sm font-semibold text-white">Tiada poster kajian, slide deck atau report ditemui dalam penapis ini.</p>
+            <p class="text-xs text-gray-400">Pilih "Semua Kumpulan Topik" atau cuba kata carian lain.</p>
+          </div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(item => {
+        const files = Array.isArray(item.attachments) ? item.attachments : [];
+        const topic = TOPIC_META[item.topic_group] || TOPIC_META.lain_lain;
+        const material = MATERIAL_META[item.material_type] || MATERIAL_META.poster;
+        const isExpanded = expandedResourceId === item.id;
+        const firstImage = files.find(f => (f.type || detectClientMediaType(f.mime, f.filename)) === 'image');
+
+        const adminBtns = isAuthorizedAdmin ? `
+          <button type="button" data-kr-action="edit" data-kr-id="${escapeHtml(item.id)}"
+            class="px-2.5 py-1.5 rounded-lg bg-[#0E1F1B] border border-[#D7B46A]/60 text-[#D7B46A] text-[11px] font-semibold hover:bg-[#132924] transition cursor-pointer">
+            Edit
+          </button>
+          <button type="button" data-kr-action="delete" data-kr-id="${escapeHtml(item.id)}"
+            class="px-2.5 py-1.5 rounded-lg bg-red-950/80 border border-red-500/50 text-red-200 text-[11px] font-semibold hover:bg-red-900 transition cursor-pointer">
+            Padam
+          </button>` : '';
+
+        const mediaHtml = files.length
+          ? `<div class="space-y-3 pt-2">${files.map(att => renderAttachmentCard(att, item.title, { allowPdfEmbed: true, previewKey: `kr-${item.id}-${att.key}` })).join('')}</div>`
+          : '';
+
+        const extLinkHtml = item.external_url ? `
+          <div class="p-3.5 rounded-xl bg-[#081210] border border-[#39E58C]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-gray-200 truncate">Pautan Rujukan / Repositori Luaran</span>
+            <a href="${escapeHtml(item.external_url)}" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-lg bg-[#39E58C] text-[#081210] font-bold hover:opacity-90">
+              Buka Pautan Luaran &nearr;
+            </a>
+          </div>` : '';
+
+        return `
+          <article data-kr-card-id="${escapeHtml(item.id)}"
+            class="xr6-card transition border ${isExpanded ? 'border-[#D7B46A]/80 bg-[#0B1C18]' : 'border-[#1A3831] hover:border-[#D7B46A]/40'}">
+            <!-- BARIS SENARAI SUMBER ILMU -->
+            <div class="p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                ${firstImage ? `
+                  <img src="${buildMediaViewUrl(firstImage.key)}" alt="${escapeHtml(item.title)}"
+                    class="w-14 h-14 rounded-lg object-cover border border-[#1A3831] bg-[#081210] shrink-0 hidden sm:block" loading="lazy" />` : ''}
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span class="px-2 py-0.5 rounded-full border font-semibold ${topic.badgeCls}">${escapeHtml(topic.label)}</span>
+                    <span class="px-2 py-0.5 rounded border font-semibold ${material.cls}">${escapeHtml(material.label)}</span>
+                    <span class="text-gray-400 font-mono">${escapeHtml(item.published_date || '')}</span>
+                    ${summariseAttachmentsBadge(files)}
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug ${isExpanded ? '' : 'line-clamp-2'}">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                  <p class="text-xs text-gray-300 ${isExpanded ? '' : 'truncate'}">
+                    <span class="text-[#D7B46A] font-semibold">${escapeHtml(item.source_org || 'XR6 Labs HQ™')}</span>
+                    ${item.mini_note ? ` &bull; ${escapeHtml(item.mini_note)}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" data-kr-action="toggle" data-kr-id="${escapeHtml(item.id)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    isExpanded
+                      ? 'bg-[#39E58C] text-[#081210]'
+                      : 'bg-[#D7B46A] text-[#081210] hover:opacity-90'
+                  }">
+                  ${isExpanded ? 'Tutup' : 'Paparkan'}
+                </button>
+                <button type="button" data-kr-action="share" data-kr-id="${escapeHtml(item.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-[#081210] border border-[#D7B46A]/50 text-[#D7B46A] text-xs font-semibold hover:bg-[#132924] transition cursor-pointer">
+                  Kongsi
+                </button>
+                ${adminBtns}
+              </div>
+            </div>
+
+            <!-- PAPARAN PENUH BAHAN & POSTER -->
+            ${isExpanded ? `
+              <div class="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-[#1A3831] space-y-4">
+                ${item.description
+                  ? `<div class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(item.description)}</div>`
+                  : ''}
+                ${extLinkHtml}
+                ${mediaHtml}
+              </div>` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    document.getElementById('knowledgeFeed').addEventListener('click', function(e) {
+      const pdfBtn = e.target.closest('button[data-toggle-pdf]');
+      if (pdfBtn) {
+        const key = pdfBtn.getAttribute('data-toggle-pdf');
+        if (inlinePdfPreviewOpen.has(key)) inlinePdfPreviewOpen.delete(key);
+        else inlinePdfPreviewOpen.add(key);
+        renderKnowledgeFeed();
+        return;
+      }
+
+      const btn = e.target.closest('button[data-kr-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-kr-action');
+      const id = btn.getAttribute('data-kr-id');
+      if (action === 'toggle') toggleResourceExpand(id);
+      else if (action === 'share') openShareModal('resource', id);
+      else if (action === 'edit') startEditResource(id);
+      else if (action === 'delete') deleteKnowledgeResource(id);
+    });
+
+    async function loadKnowledgeResources() {
+      const feed = document.getElementById('knowledgeFeed');
+      try {
+        const res = await fetch('/api/knowledge-resources');
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Ralat pelayan');
+        knowledgeResourcesList = Array.isArray(data.resources) ? data.resources : [];
+        renderKrTopicFilters();
+        renderKnowledgeFeed();
+      } catch {
+        feed.innerHTML = '<div class="xr6-card p-6 text-center text-xs text-red-300">Ralat memuatkan bahan Sudut Perkongsian Ilmu.</div>';
+      }
+    }
+
+    document.getElementById('knowledgeResourceForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('krPublishBtn');
+      const title = document.getElementById('krTitleInput').value.trim();
+      const externalUrl = document.getElementById('krExternalUrlInput').value.trim();
+
+      if (!title) {
+        showBoxMessage('krStatusBox', 'Tajuk poster, slide deck atau dokumen kajian wajib diisi.', true);
+        return;
+      }
+
+      const totalFiles = krExistingAttachments.length + krPendingFiles.length;
+      if (totalFiles > MAX_ATTACHMENTS) {
+        showBoxMessage('krStatusBox', `Jumlah fail (${totalFiles}) melebihi had maksimum ${MAX_ATTACHMENTS} fail.`, true);
+        return;
+      }
+      if (totalFiles === 0 && !externalUrl) {
+        showBoxMessage('krStatusBox', 'Sila muat naik sekurang-kurangnya 1 fail (Poster / Slide Deck / Report) atau sertakan pautan rujukan luaran.', true);
+        return;
+      }
+
+      btn.disabled = true;
+      hideBoxMessage('krStatusBox');
+
+      try {
+        const newlyUploaded = await processAndUploadFileList(
+          krPendingFiles,
+          'knowledge-resources',
+          btn,
+          editingResourceId ? 'Menyimpan kemas kini...' : 'Menyiarkan ke Sudut Ilmu...'
+        );
+
+        const combinedAttachments = [...krExistingAttachments, ...newlyUploaded];
+        const payload = {
+          title,
+          topic_group: document.getElementById('krTopicInput').value,
+          material_type: document.getElementById('krMaterialInput').value,
+          source_org: document.getElementById('krSourceInput').value.trim() || 'XR6 Labs HQ™',
+          published_date: document.getElementById('krDateInput').value,
+          mini_note: document.getElementById('krMiniNoteInput').value.trim(),
+          description: document.getElementById('krDescriptionInput').value.trim(),
+          external_url: externalUrl,
+          attachments: combinedAttachments
+        };
+
+        const isEdit = Boolean(editingResourceId);
+        const endpoint = isEdit
+          ? `/api/admin/knowledge-resources/${encodeURIComponent(editingResourceId)}`
+          : '/api/admin/knowledge-resources';
+
+        const res = await fetch(endpoint, {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch {
+          showBoxMessage('krStatusBox', `Ralat pelayan (HTTP ${res.status}): ${rawText.slice(0, 180)}`, true);
+          return;
+        }
+
+        if (res.ok && data && data.ok) {
+          const savedId = data.id || editingResourceId;
+          resetKrForm();
+          selectedKrTopic = 'all';
+          selectedKrMaterial = 'all';
+          document.getElementById('krMaterialFilter').value = 'all';
+          expandedResourceId = savedId;
+          showBoxMessage(
+            'krStatusBox',
+            isEdit ? 'Bahan Sudut Perkongsian Ilmu berjaya dikemas kini!' : 'Poster / bahan berjaya disiarkan ke Sudut Perkongsian Ilmu!',
+            false
+          );
+          await loadKnowledgeResources();
+        } else {
+          showBoxMessage('krStatusBox', (data && data.error) ? data.error : `Gagal menyimpan (HTTP ${res.status}).`, true);
+        }
+      } catch (err) {
+        showBoxMessage('krStatusBox', err && err.message ? err.message : 'Ralat sambungan pelayar.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = editingResourceId ? 'Simpan Kemas Kini Bahan' : 'Siarkan ke Sudut Ilmu';
+      }
+    });
+
+    async function deleteKnowledgeResource(id) {
+      if (!confirm('Adakah anda pasti mahu memadam bahan perkongsian ilmu ini secara kekal?')) return;
+      try {
+        const res = await fetch(`/api/admin/knowledge-resources/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.ok) {
+          if (expandedResourceId === id) expandedResourceId = null;
+          if (editingResourceId === id) resetKrForm();
+          await loadKnowledgeResources();
+        } else {
+          showBoxMessage('krStatusBox', data.error || 'Gagal memadam bahan.', true);
+        }
+      } catch (err) {
+        showBoxMessage('krStatusBox', 'Ralat semasa memadam bahan: ' + (err.message || ''), true);
+      }
+    }
+
+    // =========================================================================
+    // DEEP LINK AUTO-BUKA (?aktiviti=ID / ?sumber=ID / ?topik=SLUG)
+    // =========================================================================
+    function handleDeepLinksOnLoad() {
+      const params = new URLSearchParams(window.location.search);
+      const aktivitiId = (params.get('aktiviti') || '').trim();
+      const sumberId = (params.get('sumber') || '').trim();
+      const topikSlug = (params.get('topik') || '').trim();
+
+      if (topikSlug && TOPIC_META[topikSlug]) {
+        selectedKrTopic = topikSlug;
+        renderKrTopicFilters();
+        renderKnowledgeFeed();
+      }
+
+      if (aktivitiId && announcementsList.some(a => a.id === aktivitiId)) {
+        selectedAnnCategory = 'all';
+        expandedAnnouncementId = aktivitiId;
+        renderAnnCategoryFilters();
+        renderAnnouncementsFeed();
+        setTimeout(() => {
+          const el = document.querySelector(`[data-ann-card-id="${CSS.escape(aktivitiId)}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      } else if (sumberId && knowledgeResourcesList.some(r => r.id === sumberId)) {
+        selectedKrTopic = 'all';
+        selectedKrMaterial = 'all';
+        document.getElementById('krMaterialFilter').value = 'all';
+        expandedResourceId = sumberId;
+        const targetRes = knowledgeResourcesList.find(r => r.id === sumberId);
+        if (targetRes && Array.isArray(targetRes.attachments)) {
+          const firstPdf = targetRes.attachments.find(isPdfFile);
+          if (firstPdf) {
+            inlinePdfPreviewOpen.add(`kr-${targetRes.id}-${firstPdf.key}`);
+          }
+        }
+        renderKrTopicFilters();
+        renderKnowledgeFeed();
+        setTimeout(() => {
+          const el = document.querySelector(`[data-kr-card-id="${CSS.escape(sumberId)}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
       }
     }
 
     (async function init() {
       await checkAdminAccess();
-      await loadAnnouncements();
+      await Promise.all([loadAnnouncements(), loadKnowledgeResources()]);
+      handleDeepLinksOnLoad();
     })();
   </script>
 </body>
